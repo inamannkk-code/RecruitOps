@@ -9,7 +9,7 @@ import {
   ChevronRight, Info, Shield, PieChart, Filter, Loader2, RefreshCw,
   Edit, Trash2, Check, FileCheck, Landmark, BookOpen, Gift, Award, 
   Share2, Play, Pause, PhoneCall, CheckSquare, MessageSquare, 
-  ChevronDown, HelpCircle, User, Sparkles
+  ChevronDown, HelpCircle, User, Sparkles, LogOut
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '@/components/Logo';
