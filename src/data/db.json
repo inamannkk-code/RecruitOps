@@ -1,0 +1,2771 @@
+{
+  "users": [
+    {
+      "id": "LOJ-STAF-2026-0E4B",
+      "name": "Alok Sharma",
+      "email": "alok.admin@landofjobs.com",
+      "role": "Super Admin",
+      "photo": "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=80&h=80&fit=crop&crop=face",
+      "department": "Administration",
+      "targets": {
+        "hires": 20,
+        "revenue": 500000
+      },
+      "metrics": {
+        "placements": 145,
+        "revenueGenerated": 3400000
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": true,
+        "canDownloadResumes": true,
+        "canViewRevenue": true,
+        "canViewPayments": true,
+        "canConfigureCommissions": true,
+        "canExportDatabase": true,
+        "canManageCompanies": true,
+        "canManageStaff": true,
+        "canManageRecruiters": true,
+        "canManageFreelancers": true,
+        "canApproveResumeForwarding": true
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E4C",
+      "name": "Riya Patel",
+      "email": "riya.admin@landofjobs.com",
+      "role": "Admin",
+      "photo": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=80&h=80&fit=crop&crop=face",
+      "department": "Administration",
+      "targets": {
+        "hires": 15,
+        "revenue": 300000
+      },
+      "metrics": {
+        "placements": 92,
+        "revenueGenerated": 2100000
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": true,
+        "canViewPayments": true,
+        "canConfigureCommissions": true,
+        "canExportDatabase": false,
+        "canManageCompanies": true,
+        "canManageStaff": false,
+        "canManageRecruiters": true,
+        "canManageFreelancers": true,
+        "canApproveResumeForwarding": true
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E5A",
+      "name": "Vikram Singh",
+      "email": "vikramsingh@landofjobs.com",
+      "role": "Team Leader",
+      "photo": "https://images.unsplash.com/photo-1500000000000?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Management",
+      "targets": {
+        "hires": 25,
+        "revenue": 150000
+      },
+      "metrics": {
+        "placements": 48,
+        "revenueGenerated": 980000
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": true,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": true
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E5B",
+      "name": "Akash Mehta",
+      "email": "akashmehta@landofjobs.com",
+      "role": "Team Leader",
+      "photo": "https://images.unsplash.com/photo-1500001000000?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Management",
+      "targets": {
+        "hires": 25,
+        "revenue": 150000
+      },
+      "metrics": {
+        "placements": 48,
+        "revenueGenerated": 980000
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": true,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": true
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E5C",
+      "name": "Shreya Ghoshal",
+      "email": "shreyaghoshal@landofjobs.com",
+      "role": "Team Leader",
+      "photo": "https://images.unsplash.com/photo-1500002000000?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Management",
+      "targets": {
+        "hires": 25,
+        "revenue": 150000
+      },
+      "metrics": {
+        "placements": 48,
+        "revenueGenerated": 980000
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": true,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": true
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E6A",
+      "name": "Neha Gupta",
+      "email": "nehagupta@landofjobs.com",
+      "role": "Recruiter (Internal Staff)",
+      "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Operations",
+      "targets": {
+        "hires": 10,
+        "calls": 500
+      },
+      "metrics": {
+        "placements": 24,
+        "callsMade": 1850
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E6B",
+      "name": "Rohan Joshi",
+      "email": "rohanjoshi@landofjobs.com",
+      "role": "Recruiter (Internal Staff)",
+      "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Operations",
+      "targets": {
+        "hires": 10,
+        "calls": 500
+      },
+      "metrics": {
+        "placements": 24,
+        "callsMade": 1850
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E6C",
+      "name": "Snehal Sawant",
+      "email": "snehalsawant@landofjobs.com",
+      "role": "Recruiter (Internal Staff)",
+      "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Operations",
+      "targets": {
+        "hires": 10,
+        "calls": 500
+      },
+      "metrics": {
+        "placements": 24,
+        "callsMade": 1850
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E6D",
+      "name": "Vivek Sharma",
+      "email": "viveksharma@landofjobs.com",
+      "role": "Recruiter (Internal Staff)",
+      "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Operations",
+      "targets": {
+        "hires": 10,
+        "calls": 500
+      },
+      "metrics": {
+        "placements": 24,
+        "callsMade": 1850
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E6E",
+      "name": "Preeti Sen",
+      "email": "preetisen@landofjobs.com",
+      "role": "Recruiter (Internal Staff)",
+      "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Operations",
+      "targets": {
+        "hires": 10,
+        "calls": 500
+      },
+      "metrics": {
+        "placements": 24,
+        "callsMade": 1850
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E6F",
+      "name": "Kunal Shah",
+      "email": "kunalshah@landofjobs.com",
+      "role": "Recruiter (Internal Staff)",
+      "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Operations",
+      "targets": {
+        "hires": 10,
+        "calls": 500
+      },
+      "metrics": {
+        "placements": 24,
+        "callsMade": 1850
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E70",
+      "name": "Meera Nair",
+      "email": "meeranair@landofjobs.com",
+      "role": "Recruiter (Internal Staff)",
+      "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Operations",
+      "targets": {
+        "hires": 10,
+        "calls": 500
+      },
+      "metrics": {
+        "placements": 24,
+        "callsMade": 1850
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E71",
+      "name": "Rahul Bose",
+      "email": "rahulbose@landofjobs.com",
+      "role": "Recruiter (Internal Staff)",
+      "photo": "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=80&h=80&fit=crop&crop=face",
+      "department": "Recruitment Operations",
+      "targets": {
+        "hires": 10,
+        "calls": 500
+      },
+      "metrics": {
+        "placements": 24,
+        "callsMade": 1850
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": true,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": true,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E8A",
+      "name": "Sanjay Dutt",
+      "email": "sanjaydutt@landofjobs.com",
+      "role": "HR Executive",
+      "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&h=80&fit=crop&crop=face",
+      "department": "Human Resources",
+      "targets": {
+        "screenings": 50
+      },
+      "metrics": {
+        "screeningsCompleted": 120
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E8B",
+      "name": "Deepa Rani",
+      "email": "deeparani@landofjobs.com",
+      "role": "HR Executive",
+      "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&h=80&fit=crop&crop=face",
+      "department": "Human Resources",
+      "targets": {
+        "screenings": 50
+      },
+      "metrics": {
+        "screeningsCompleted": 120
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E8C",
+      "name": "Pooja Hegde",
+      "email": "poojahegde@landofjobs.com",
+      "role": "HR Executive",
+      "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&h=80&fit=crop&crop=face",
+      "department": "Human Resources",
+      "targets": {
+        "screenings": 50
+      },
+      "metrics": {
+        "screeningsCompleted": 120
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E8D",
+      "name": "Arjun Kapoor",
+      "email": "arjunkapoor@landofjobs.com",
+      "role": "HR Executive",
+      "photo": "https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=80&h=80&fit=crop&crop=face",
+      "department": "Human Resources",
+      "targets": {
+        "screenings": 50
+      },
+      "metrics": {
+        "screeningsCompleted": 120
+      },
+      "permissions": {
+        "canViewCandidates": true,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": true,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E9A",
+      "name": "Priya Iyer",
+      "email": "priyaiyer@landofjobs.com",
+      "role": "Finance",
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+      "department": "Finance & Accounts",
+      "targets": {
+        "payoutsProcessed": 100
+      },
+      "metrics": {
+        "payoutsCompleted": 240
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": true,
+        "canViewPayments": true,
+        "canConfigureCommissions": true,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": true,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-STAF-2026-0E9B",
+      "name": "Nitin Gadkari",
+      "email": "nitingadkari@landofjobs.com",
+      "role": "Finance",
+      "photo": "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=80&h=80&fit=crop&crop=face",
+      "department": "Finance & Accounts",
+      "targets": {
+        "payoutsProcessed": 100
+      },
+      "metrics": {
+        "payoutsCompleted": 240
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": true,
+        "canViewPayments": true,
+        "canConfigureCommissions": true,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": true,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0001",
+      "name": "Rahul Kumar",
+      "email": "rahulkumar@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Bronze Recruiter",
+        "points": 350,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-1",
+        "referralsCount": 0,
+        "badges": [
+          "Top Performer"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Kumar",
+        "dob": "1985-05-15",
+        "gender": "Male",
+        "languages": [
+          "English",
+          "Hindi",
+          "Tamil"
+        ],
+        "bloodGroup": "A+",
+        "emergencyContact": "+919988770000",
+        "address": "Street 1, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "IT",
+          "Finance"
+        ],
+        "capacityTargets": 5
+      },
+      "bankDetails": {
+        "accountHolderName": "Rahul Kumar",
+        "accountNumber": "50100445588000",
+        "ifsc": "HDFC0000124",
+        "upiId": "rahulkumar@okaxis",
+        "pan": "ABCDE1000F",
+        "gst": "29ABCDE1000F1Z4",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788900",
+        "pan": "ABCDE1000F",
+        "passport": "Z558899",
+        "driverLicense": "KA-03-2026-1000"
+      },
+      "agreementStatus": "Renew Required",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 6,
+        "placementsCompleted": 0,
+        "lifetimeEarnings": 0,
+        "pendingCommissions": 5000
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0002",
+      "name": "Anita Desai",
+      "email": "anitadesai@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Silver",
+        "points": 700,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-2",
+        "referralsCount": 1,
+        "badges": [
+          "Top Performer",
+          "Fast Recruiter"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Desai",
+        "dob": "1986-05-15",
+        "gender": "Female",
+        "languages": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ],
+        "bloodGroup": "B+",
+        "emergencyContact": "+919988770001",
+        "address": "Street 2, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "Healthcare",
+          "Insurance"
+        ],
+        "capacityTargets": 6
+      },
+      "bankDetails": {
+        "accountHolderName": "Anita Desai",
+        "accountNumber": "50100445588001",
+        "ifsc": "HDFC0000124",
+        "upiId": "anitadesai@okaxis",
+        "pan": "ABCDE1001F",
+        "gst": "",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788901",
+        "pan": "ABCDE1001F",
+        "passport": "Z558900",
+        "driverLicense": "KA-03-2026-1001"
+      },
+      "agreementStatus": "Accepted",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 12,
+        "placementsCompleted": 0,
+        "lifetimeEarnings": 0,
+        "pendingCommissions": 0
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0003",
+      "name": "Amit Trivedi",
+      "email": "amittrivedi@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Gold",
+        "points": 1050,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-3",
+        "referralsCount": 2,
+        "badges": [
+          "Top Performer",
+          "Fast Recruiter",
+          "Referral Champion"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Trivedi",
+        "dob": "1987-05-15",
+        "gender": "Male",
+        "languages": [
+          "English",
+          "Hindi",
+          "Tamil"
+        ],
+        "bloodGroup": "O+",
+        "emergencyContact": "+919988770002",
+        "address": "Street 3, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "Finance",
+          "Manufacturing"
+        ],
+        "capacityTargets": 7
+      },
+      "bankDetails": {
+        "accountHolderName": "Amit Trivedi",
+        "accountNumber": "50100445588002",
+        "ifsc": "HDFC0000124",
+        "upiId": "amittrivedi@okaxis",
+        "pan": "ABCDE1002F",
+        "gst": "",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788902",
+        "pan": "ABCDE1002F",
+        "passport": "Z558901",
+        "driverLicense": "KA-03-2026-1002"
+      },
+      "agreementStatus": "Accepted",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 18,
+        "placementsCompleted": 1,
+        "lifetimeEarnings": 5000,
+        "pendingCommissions": 5000
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0004",
+      "name": "Divya Teja",
+      "email": "divyateja@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Diamond",
+        "points": 1400,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-4",
+        "referralsCount": 3,
+        "badges": [
+          "Top Performer"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Teja",
+        "dob": "1988-05-15",
+        "gender": "Female",
+        "languages": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ],
+        "bloodGroup": "AB-",
+        "emergencyContact": "+919988770003",
+        "address": "Street 4, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "Insurance",
+          "Sales"
+        ],
+        "capacityTargets": 8
+      },
+      "bankDetails": {
+        "accountHolderName": "Divya Teja",
+        "accountNumber": "50100445588003",
+        "ifsc": "HDFC0000124",
+        "upiId": "divyateja@okaxis",
+        "pan": "ABCDE1003F",
+        "gst": "29ABCDE1003F1Z4",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788903",
+        "pan": "ABCDE1003F",
+        "passport": "Z558902",
+        "driverLicense": "KA-03-2026-1003"
+      },
+      "agreementStatus": "Accepted",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 24,
+        "placementsCompleted": 1,
+        "lifetimeEarnings": 5000,
+        "pendingCommissions": 0
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0005",
+      "name": "Suresh Raina",
+      "email": "sureshraina@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Elite Partner",
+        "points": 1750,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-5",
+        "referralsCount": 4,
+        "badges": [
+          "Top Performer",
+          "Fast Recruiter"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Raina",
+        "dob": "1989-05-15",
+        "gender": "Male",
+        "languages": [
+          "English",
+          "Hindi",
+          "Tamil"
+        ],
+        "bloodGroup": "A+",
+        "emergencyContact": "+919988770004",
+        "address": "Street 5, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "Manufacturing",
+          "BPO"
+        ],
+        "capacityTargets": 9
+      },
+      "bankDetails": {
+        "accountHolderName": "Suresh Raina",
+        "accountNumber": "50100445588004",
+        "ifsc": "HDFC0000124",
+        "upiId": "sureshraina@okaxis",
+        "pan": "ABCDE1004F",
+        "gst": "",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788904",
+        "pan": "ABCDE1004F",
+        "passport": "Z558903",
+        "driverLicense": "KA-03-2026-1004"
+      },
+      "agreementStatus": "Renew Required",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 30,
+        "placementsCompleted": 2,
+        "lifetimeEarnings": 10000,
+        "pendingCommissions": 5000
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0006",
+      "name": "Rohit Sharma",
+      "email": "rohitsharma@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Platinum Partner",
+        "points": 2100,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-6",
+        "referralsCount": 5,
+        "badges": [
+          "Top Performer",
+          "Fast Recruiter",
+          "Referral Champion"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Sharma",
+        "dob": "1990-05-15",
+        "gender": "Female",
+        "languages": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ],
+        "bloodGroup": "B+",
+        "emergencyContact": "+919988770005",
+        "address": "Street 6, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "Sales",
+          "Executive"
+        ],
+        "capacityTargets": 5
+      },
+      "bankDetails": {
+        "accountHolderName": "Rohit Sharma",
+        "accountNumber": "50100445588005",
+        "ifsc": "HDFC0000124",
+        "upiId": "rohitsharma@okaxis",
+        "pan": "ABCDE1005F",
+        "gst": "",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788905",
+        "pan": "ABCDE1005F",
+        "passport": "Z558904",
+        "driverLicense": "KA-03-2026-1005"
+      },
+      "agreementStatus": "Accepted",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 36,
+        "placementsCompleted": 2,
+        "lifetimeEarnings": 10000,
+        "pendingCommissions": 0
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0007",
+      "name": "Virat Kohli",
+      "email": "viratkohli@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Bronze Recruiter",
+        "points": 2450,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-7",
+        "referralsCount": 6,
+        "badges": [
+          "Top Performer"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Kohli",
+        "dob": "1991-05-15",
+        "gender": "Male",
+        "languages": [
+          "English",
+          "Hindi",
+          "Tamil"
+        ],
+        "bloodGroup": "O+",
+        "emergencyContact": "+919988770006",
+        "address": "Street 7, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "BPO",
+          "Bulk"
+        ],
+        "capacityTargets": 6
+      },
+      "bankDetails": {
+        "accountHolderName": "Virat Kohli",
+        "accountNumber": "50100445588006",
+        "ifsc": "HDFC0000124",
+        "upiId": "viratkohli@okaxis",
+        "pan": "ABCDE1006F",
+        "gst": "29ABCDE1006F1Z4",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788906",
+        "pan": "ABCDE1006F",
+        "passport": "Z558905",
+        "driverLicense": "KA-03-2026-1006"
+      },
+      "agreementStatus": "Accepted",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 42,
+        "placementsCompleted": 3,
+        "lifetimeEarnings": 15000,
+        "pendingCommissions": 5000
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0008",
+      "name": "MS Dhoni",
+      "email": "msdhoni@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Silver",
+        "points": 2800,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-8",
+        "referralsCount": 7,
+        "badges": [
+          "Top Performer",
+          "Fast Recruiter"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Dhoni",
+        "dob": "1992-05-15",
+        "gender": "Female",
+        "languages": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ],
+        "bloodGroup": "AB-",
+        "emergencyContact": "+919988770007",
+        "address": "Street 8, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "Executive",
+          "IT"
+        ],
+        "capacityTargets": 7
+      },
+      "bankDetails": {
+        "accountHolderName": "MS Dhoni",
+        "accountNumber": "50100445588007",
+        "ifsc": "HDFC0000124",
+        "upiId": "msdhoni@okaxis",
+        "pan": "ABCDE1007F",
+        "gst": "",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788907",
+        "pan": "ABCDE1007F",
+        "passport": "Z558906",
+        "driverLicense": "KA-03-2026-1007"
+      },
+      "agreementStatus": "Accepted",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 48,
+        "placementsCompleted": 3,
+        "lifetimeEarnings": 15000,
+        "pendingCommissions": 0
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0009",
+      "name": "Jasprit Bumrah",
+      "email": "jaspritbumrah@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Gold",
+        "points": 3150,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-9",
+        "referralsCount": 8,
+        "badges": [
+          "Top Performer",
+          "Fast Recruiter",
+          "Referral Champion"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Bumrah",
+        "dob": "1993-05-15",
+        "gender": "Male",
+        "languages": [
+          "English",
+          "Hindi",
+          "Tamil"
+        ],
+        "bloodGroup": "A+",
+        "emergencyContact": "+919988770008",
+        "address": "Street 9, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "Bulk",
+          "Healthcare"
+        ],
+        "capacityTargets": 8
+      },
+      "bankDetails": {
+        "accountHolderName": "Jasprit Bumrah",
+        "accountNumber": "50100445588008",
+        "ifsc": "HDFC0000124",
+        "upiId": "jaspritbumrah@okaxis",
+        "pan": "ABCDE1008F",
+        "gst": "",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788908",
+        "pan": "ABCDE1008F",
+        "passport": "Z558907",
+        "driverLicense": "KA-03-2026-1008"
+      },
+      "agreementStatus": "Renew Required",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 54,
+        "placementsCompleted": 4,
+        "lifetimeEarnings": 20000,
+        "pendingCommissions": 5000
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0010",
+      "name": "Hardik Pandya",
+      "email": "hardikpandya@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Diamond",
+        "points": 3500,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-10",
+        "referralsCount": 9,
+        "badges": [
+          "Top Performer"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Pandya",
+        "dob": "1994-05-15",
+        "gender": "Female",
+        "languages": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ],
+        "bloodGroup": "B+",
+        "emergencyContact": "+919988770009",
+        "address": "Street 10, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "IT",
+          "Finance"
+        ],
+        "capacityTargets": 9
+      },
+      "bankDetails": {
+        "accountHolderName": "Hardik Pandya",
+        "accountNumber": "50100445588009",
+        "ifsc": "HDFC0000124",
+        "upiId": "hardikpandya@okaxis",
+        "pan": "ABCDE1009F",
+        "gst": "29ABCDE1009F1Z4",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788909",
+        "pan": "ABCDE1009F",
+        "passport": "Z558908",
+        "driverLicense": "KA-03-2026-1009"
+      },
+      "agreementStatus": "Accepted",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 60,
+        "placementsCompleted": 4,
+        "lifetimeEarnings": 20000,
+        "pendingCommissions": 0
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0011",
+      "name": "Ravindra Jadeja",
+      "email": "ravindrajadeja@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Elite Partner",
+        "points": 3850,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-11",
+        "referralsCount": 10,
+        "badges": [
+          "Top Performer",
+          "Fast Recruiter"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Jadeja",
+        "dob": "1985-05-15",
+        "gender": "Male",
+        "languages": [
+          "English",
+          "Hindi",
+          "Tamil"
+        ],
+        "bloodGroup": "O+",
+        "emergencyContact": "+919988770010",
+        "address": "Street 11, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "Healthcare",
+          "Insurance"
+        ],
+        "capacityTargets": 5
+      },
+      "bankDetails": {
+        "accountHolderName": "Ravindra Jadeja",
+        "accountNumber": "50100445588010",
+        "ifsc": "HDFC0000124",
+        "upiId": "ravindrajadeja@okaxis",
+        "pan": "ABCDE1010F",
+        "gst": "",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788910",
+        "pan": "ABCDE1010F",
+        "passport": "Z558909",
+        "driverLicense": "KA-03-2026-1010"
+      },
+      "agreementStatus": "Accepted",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 66,
+        "placementsCompleted": 5,
+        "lifetimeEarnings": 25000,
+        "pendingCommissions": 5000
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    },
+    {
+      "id": "LOJ-PART-2026-0012",
+      "name": "KL Rahul",
+      "email": "klrahul@gmail.com",
+      "role": "Freelancer",
+      "photo": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=80&h=80&fit=crop&crop=face",
+      "department": "Freelance Partner Network",
+      "gamification": {
+        "tier": "Platinum Partner",
+        "points": 4200,
+        "referralLink": "https://landofjobs.com/join?ref=LOJ-REF-PART-12",
+        "referralsCount": 11,
+        "badges": [
+          "Top Performer",
+          "Fast Recruiter",
+          "Referral Champion"
+        ]
+      },
+      "profileVault": {
+        "fathersName": "Senior Rahul",
+        "dob": "1986-05-15",
+        "gender": "Female",
+        "languages": [
+          "English",
+          "Hindi",
+          "Marathi"
+        ],
+        "bloodGroup": "AB-",
+        "emergencyContact": "+919988770011",
+        "address": "Street 12, Indiranagar, Bengaluru, 560038",
+        "specialization": [
+          "Finance",
+          "Manufacturing"
+        ],
+        "capacityTargets": 6
+      },
+      "bankDetails": {
+        "accountHolderName": "KL Rahul",
+        "accountNumber": "50100445588011",
+        "ifsc": "HDFC0000124",
+        "upiId": "klrahul@okaxis",
+        "pan": "ABCDE1011F",
+        "gst": "",
+        "tdsConfig": "10% Individual Sourcing"
+      },
+      "verificationVault": {
+        "aadhaar": "455667788911",
+        "pan": "ABCDE1011F",
+        "passport": "Z558910",
+        "driverLicense": "KA-03-2026-1011"
+      },
+      "agreementStatus": "Accepted",
+      "targets": {
+        "submissions": 15,
+        "placements": 2
+      },
+      "metrics": {
+        "submissionsMade": 72,
+        "placementsCompleted": 5,
+        "lifetimeEarnings": 25000,
+        "pendingCommissions": 0
+      },
+      "permissions": {
+        "canViewCandidates": false,
+        "canScheduleInterviews": false,
+        "canUpdateStatus": false,
+        "canDeleteCandidate": false,
+        "canDownloadResumes": false,
+        "canViewRevenue": false,
+        "canViewPayments": false,
+        "canConfigureCommissions": false,
+        "canExportDatabase": false,
+        "canManageCompanies": false,
+        "canManageStaff": false,
+        "canManageRecruiters": false,
+        "canManageFreelancers": false,
+        "canApproveResumeForwarding": false
+      }
+    }
+  ],
+  "candidates": [
+    {
+      "id": "LOJ-CAND-2026-89410",
+      "name": "Amit Verma",
+      "mobile": "+919988000000",
+      "email": "amit.verma@gmail.com",
+      "skills": [
+        "React",
+        "Next.js",
+        "Node.js"
+      ],
+      "experience": 3,
+      "currentCompany": "Wipro",
+      "salary": 1400000,
+      "noticePeriod": 30,
+      "resumeHash": "hash-amit.verma-0",
+      "linkedInUri": "https://linkedin.com/in/amitverma",
+      "pan": "ABCDE1234F",
+      "aadhaar": "112233445566",
+      "status": "Sent To Client",
+      "recruiterId": "LOJ-PART-2026-0001",
+      "recruiterName": "Rahul Kumar",
+      "recruiterType": "Freelancer",
+      "remarks": "Candidate screened for IT opening. Good technical skills.",
+      "createdAt": "2026-07-14T21:06:50.834Z",
+      "updatedAt": "2026-07-14T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-07-14T21:06:50.834Z",
+          "user": "Rahul Kumar"
+        },
+        {
+          "from": "Submitted",
+          "to": "Sent To Client",
+          "timestamp": "2026-07-14T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89411",
+      "name": "Sneha Rao",
+      "mobile": "+919988000001",
+      "email": "sneha.rao@gmail.com",
+      "skills": [
+        "Python",
+        "SQL",
+        "Tableau"
+      ],
+      "experience": 4,
+      "currentCompany": "TCS",
+      "salary": 800000,
+      "noticePeriod": 60,
+      "resumeHash": "hash-sneha.rao-1",
+      "linkedInUri": "https://linkedin.com/in/sneharao",
+      "pan": "FGHIJ5678K",
+      "aadhaar": "998877665544",
+      "status": "Interview Scheduled (L1, L2, HR)",
+      "recruiterId": "LOJ-STAF-2026-0E6A",
+      "recruiterName": "Neha Gupta",
+      "recruiterType": "Staff",
+      "remarks": "Candidate screened for IT opening. Good technical skills.",
+      "createdAt": "2026-07-09T21:06:50.834Z",
+      "updatedAt": "2026-07-12T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-07-09T21:06:50.834Z",
+          "user": "Neha Gupta"
+        },
+        {
+          "from": "Submitted",
+          "to": "Interview Scheduled (L1, L2, HR)",
+          "timestamp": "2026-07-12T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89412",
+      "name": "Vikram Patel",
+      "mobile": "+919988000002",
+      "email": "vikram.patel@gmail.com",
+      "skills": [
+        "Nursing",
+        "ICU Care",
+        "Patient Care"
+      ],
+      "experience": 5,
+      "currentCompany": "Apollo Hospital",
+      "salary": 500000,
+      "noticePeriod": 15,
+      "resumeHash": "hash-vikram.patel-2",
+      "linkedInUri": "https://linkedin.com/in/vikrampatel",
+      "pan": "KLMNO9988L",
+      "aadhaar": "556677889900",
+      "status": "Selected",
+      "recruiterId": "LOJ-PART-2026-0002",
+      "recruiterName": "Anita Desai",
+      "recruiterType": "Freelancer",
+      "remarks": "Candidate screened for Healthcare opening. Good technical skills.",
+      "createdAt": "2026-07-04T21:06:50.834Z",
+      "updatedAt": "2026-07-10T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-07-04T21:06:50.834Z",
+          "user": "Anita Desai"
+        },
+        {
+          "from": "Submitted",
+          "to": "Selected",
+          "timestamp": "2026-07-10T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89413",
+      "name": "Megha Nair",
+      "mobile": "+919988000003",
+      "email": "megha.nair@gmail.com",
+      "skills": [
+        "Risk Assessment",
+        "Underwriting"
+      ],
+      "experience": 6,
+      "currentCompany": "LIC India",
+      "salary": 1100000,
+      "noticePeriod": 90,
+      "resumeHash": "hash-megha.nair-3",
+      "linkedInUri": "https://linkedin.com/in/meghanair",
+      "pan": "PQRST1234M",
+      "aadhaar": "443322119900",
+      "status": "Joined",
+      "recruiterId": "LOJ-STAF-2026-0E6A",
+      "recruiterName": "Neha Gupta",
+      "recruiterType": "Staff",
+      "remarks": "Candidate screened for Insurance opening. Good technical skills.",
+      "createdAt": "2026-06-29T21:06:50.834Z",
+      "updatedAt": "2026-07-08T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-06-29T21:06:50.834Z",
+          "user": "Neha Gupta"
+        },
+        {
+          "from": "Submitted",
+          "to": "Joined",
+          "timestamp": "2026-07-08T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89414",
+      "name": "Praveen Sen",
+      "mobile": "+919988000004",
+      "email": "praveen.sen@gmail.com",
+      "skills": [
+        "SaaS Growth",
+        "Executive Management"
+      ],
+      "experience": 7,
+      "currentCompany": "Microsoft",
+      "salary": 5200000,
+      "noticePeriod": 60,
+      "resumeHash": "hash-praveen.sen-4",
+      "linkedInUri": "https://linkedin.com/in/praveensen",
+      "pan": "UVWXY5678N",
+      "aadhaar": "887766551122",
+      "status": "Offer Released",
+      "recruiterId": "LOJ-PART-2026-0003",
+      "recruiterName": "Amit Trivedi",
+      "recruiterType": "Freelancer",
+      "remarks": "Candidate screened for Leadership opening. Good technical skills.",
+      "createdAt": "2026-06-24T21:06:50.834Z",
+      "updatedAt": "2026-07-06T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-06-24T21:06:50.834Z",
+          "user": "Amit Trivedi"
+        },
+        {
+          "from": "Submitted",
+          "to": "Offer Released",
+          "timestamp": "2026-07-06T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89415",
+      "name": "Ananya Hegde",
+      "mobile": "+919988000005",
+      "email": "ananya.h@gmail.com",
+      "skills": [
+        "C++",
+        "Microcontrollers",
+        "RTOS"
+      ],
+      "experience": 3,
+      "currentCompany": "Bosch India",
+      "salary": 1600000,
+      "noticePeriod": 45,
+      "resumeHash": "hash-ananya.h-5",
+      "linkedInUri": "https://linkedin.com/in/ananyahegde",
+      "pan": "ZABCD1234A",
+      "aadhaar": "990088776655",
+      "status": "Screening Pending",
+      "recruiterId": "LOJ-STAF-2026-0E6F",
+      "recruiterName": "Kunal Shah",
+      "recruiterType": "Staff",
+      "remarks": "Candidate screened for Manufacturing opening. Good technical skills.",
+      "createdAt": "2026-06-19T21:06:50.834Z",
+      "updatedAt": "2026-07-04T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-06-19T21:06:50.834Z",
+          "user": "Kunal Shah"
+        },
+        {
+          "from": "Submitted",
+          "to": "Screening Pending",
+          "timestamp": "2026-07-04T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89416",
+      "name": "Karthik Raja",
+      "mobile": "+919988000006",
+      "email": "karthik.raja@gmail.com",
+      "skills": [
+        "React",
+        "Next.js",
+        "Node.js"
+      ],
+      "experience": 4,
+      "currentCompany": "Infosys",
+      "salary": 1200000,
+      "noticePeriod": 30,
+      "resumeHash": "hash-karthik.raja-6",
+      "linkedInUri": "https://linkedin.com/in/karthikraja",
+      "pan": "BCDEF2345B",
+      "aadhaar": "889977665544",
+      "status": "Resume Improved",
+      "recruiterId": "LOJ-PART-2026-0004",
+      "recruiterName": "Divya Teja",
+      "recruiterType": "Freelancer",
+      "remarks": "Candidate screened for IT opening. Good technical skills.",
+      "createdAt": "2026-06-14T21:06:50.834Z",
+      "updatedAt": "2026-07-02T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-06-14T21:06:50.834Z",
+          "user": "Divya Teja"
+        },
+        {
+          "from": "Submitted",
+          "to": "Resume Improved",
+          "timestamp": "2026-07-02T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89417",
+      "name": "Shruti Iyer",
+      "mobile": "+919988000007",
+      "email": "shruti.iyer@gmail.com",
+      "skills": [
+        "Clinical Lab",
+        "Auditing"
+      ],
+      "experience": 5,
+      "currentCompany": "Metropolis Lab",
+      "salary": 850000,
+      "noticePeriod": 30,
+      "resumeHash": "hash-shruti.iyer-7",
+      "linkedInUri": "https://linkedin.com/in/shrutiiyer",
+      "pan": "CDEFG3456C",
+      "aadhaar": "776655443322",
+      "status": "Client Submission Ready",
+      "recruiterId": "LOJ-STAF-2026-0E7A",
+      "recruiterName": "Meera Nair",
+      "recruiterType": "Staff",
+      "remarks": "Candidate screened for Healthcare opening. Good technical skills.",
+      "createdAt": "2026-06-09T21:06:50.834Z",
+      "updatedAt": "2026-06-30T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-06-09T21:06:50.834Z",
+          "user": "Meera Nair"
+        },
+        {
+          "from": "Submitted",
+          "to": "Client Submission Ready",
+          "timestamp": "2026-06-30T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89418",
+      "name": "Rohit Balakrishnan",
+      "mobile": "+919988000008",
+      "email": "rohit.bala@gmail.com",
+      "skills": [
+        "Claims Settlement"
+      ],
+      "experience": 6,
+      "currentCompany": "SBI General",
+      "salary": 450000,
+      "noticePeriod": 60,
+      "resumeHash": "hash-rohit.bala-8",
+      "linkedInUri": "https://linkedin.com/in/rohitbalakrishnan",
+      "pan": "DEFGH4567D",
+      "aadhaar": "665544332211",
+      "status": "Sent To Client",
+      "recruiterId": "LOJ-STAF-2026-0E7B",
+      "recruiterName": "Rahul Bose",
+      "recruiterType": "Staff",
+      "remarks": "Candidate screened for Insurance opening. Good technical skills.",
+      "createdAt": "2026-06-04T21:06:50.834Z",
+      "updatedAt": "2026-06-28T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-06-04T21:06:50.834Z",
+          "user": "Rahul Bose"
+        },
+        {
+          "from": "Submitted",
+          "to": "Sent To Client",
+          "timestamp": "2026-06-28T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89419",
+      "name": "Ayesha Khan",
+      "mobile": "+919988000009",
+      "email": "ayesha.k@gmail.com",
+      "skills": [
+        "Sales Management",
+        "Retail"
+      ],
+      "experience": 7,
+      "currentCompany": "Reliance Retail",
+      "salary": 750000,
+      "noticePeriod": 15,
+      "resumeHash": "hash-ayesha.k-9",
+      "linkedInUri": "https://linkedin.com/in/ayeshakhan",
+      "pan": "EFGHI5678E",
+      "aadhaar": "554433221100",
+      "status": "Submitted",
+      "recruiterId": "LOJ-PART-2026-0005",
+      "recruiterName": "Suresh Raina",
+      "recruiterType": "Freelancer",
+      "remarks": "Candidate screened for Sales opening. Good technical skills.",
+      "createdAt": "2026-05-30T21:06:50.834Z",
+      "updatedAt": "2026-06-26T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-05-30T21:06:50.834Z",
+          "user": "Suresh Raina"
+        },
+        {
+          "from": "Submitted",
+          "to": "Submitted",
+          "timestamp": "2026-06-26T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89420",
+      "name": "Aditya Birla",
+      "mobile": "+919988000010",
+      "email": "aditya.birla@gmail.com",
+      "skills": [
+        "SaaS Growth",
+        "Strategic Planning"
+      ],
+      "experience": 3,
+      "currentCompany": "Aditya Birla Group",
+      "salary": 4800000,
+      "noticePeriod": 90,
+      "resumeHash": "hash-aditya.birla-10",
+      "linkedInUri": "https://linkedin.com/in/adityabirla",
+      "pan": "FGHIJ6789F",
+      "aadhaar": "443322110099",
+      "status": "Interview Scheduled (L1, L2, HR)",
+      "recruiterId": "LOJ-STAF-2026-0E5A",
+      "recruiterName": "Vikram Singh",
+      "recruiterType": "Staff",
+      "remarks": "Candidate screened for Leadership opening. Good technical skills.",
+      "createdAt": "2026-05-25T21:06:50.834Z",
+      "updatedAt": "2026-06-24T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-05-25T21:06:50.834Z",
+          "user": "Vikram Singh"
+        },
+        {
+          "from": "Submitted",
+          "to": "Interview Scheduled (L1, L2, HR)",
+          "timestamp": "2026-06-24T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89421",
+      "name": "Tanvi Shah",
+      "mobile": "+919988000011",
+      "email": "tanvi.shah@gmail.com",
+      "skills": [
+        "React",
+        "Node.js",
+        "MongoDB"
+      ],
+      "experience": 4,
+      "currentCompany": "Cognizant",
+      "salary": 1350000,
+      "noticePeriod": 60,
+      "resumeHash": "hash-tanvi.shah-11",
+      "linkedInUri": "https://linkedin.com/in/tanvishah",
+      "pan": "GHIJK7890G",
+      "aadhaar": "332211009988",
+      "status": "Screening Complete",
+      "recruiterId": "LOJ-PART-2026-0006",
+      "recruiterName": "Rohit Sharma",
+      "recruiterType": "Freelancer",
+      "remarks": "Candidate screened for IT opening. Good technical skills.",
+      "createdAt": "2026-05-20T21:06:50.834Z",
+      "updatedAt": "2026-06-22T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-05-20T21:06:50.834Z",
+          "user": "Rohit Sharma"
+        },
+        {
+          "from": "Submitted",
+          "to": "Screening Complete",
+          "timestamp": "2026-06-22T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89422",
+      "name": "Manish Pandey",
+      "mobile": "+919988000012",
+      "email": "manish.p@gmail.com",
+      "skills": [
+        "SQL",
+        "Python",
+        "Tableau"
+      ],
+      "experience": 5,
+      "currentCompany": "Wipro",
+      "salary": 700000,
+      "noticePeriod": 30,
+      "resumeHash": "hash-manish.p-12",
+      "linkedInUri": "https://linkedin.com/in/manishpandey",
+      "pan": "HIJKL8901H",
+      "aadhaar": "221100998877",
+      "status": "Offer Accepted",
+      "recruiterId": "LOJ-STAF-2026-0E6A",
+      "recruiterName": "Neha Gupta",
+      "recruiterType": "Staff",
+      "remarks": "Candidate screened for IT opening. Good technical skills.",
+      "createdAt": "2026-05-15T21:06:50.834Z",
+      "updatedAt": "2026-06-20T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-05-15T21:06:50.834Z",
+          "user": "Neha Gupta"
+        },
+        {
+          "from": "Submitted",
+          "to": "Offer Accepted",
+          "timestamp": "2026-06-20T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89423",
+      "name": "Kavita Krishnamurthy",
+      "mobile": "+919988000013",
+      "email": "kavita.k@gmail.com",
+      "skills": [
+        "ICU Care",
+        "Patient Care"
+      ],
+      "experience": 6,
+      "currentCompany": "Fortis Hospital",
+      "salary": 550000,
+      "noticePeriod": 15,
+      "resumeHash": "hash-kavita.k-13",
+      "linkedInUri": "https://linkedin.com/in/kavitakrishnamurthy",
+      "pan": "IJKLM9012I",
+      "aadhaar": "110099887766",
+      "status": "Documentation",
+      "recruiterId": "LOJ-PART-2026-0007",
+      "recruiterName": "Virat Kohli",
+      "recruiterType": "Freelancer",
+      "remarks": "Candidate screened for Healthcare opening. Good technical skills.",
+      "createdAt": "2026-05-10T21:06:50.834Z",
+      "updatedAt": "2026-06-18T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-05-10T21:06:50.834Z",
+          "user": "Virat Kohli"
+        },
+        {
+          "from": "Submitted",
+          "to": "Documentation",
+          "timestamp": "2026-06-18T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "LOJ-CAND-2026-89424",
+      "name": "Hardik Singh",
+      "mobile": "+919988000014",
+      "email": "hardik.s@gmail.com",
+      "skills": [
+        "Claims Settlement"
+      ],
+      "experience": 7,
+      "currentCompany": "Max Life",
+      "salary": 520000,
+      "noticePeriod": 30,
+      "resumeHash": "hash-hardik.s-14",
+      "linkedInUri": "https://linkedin.com/in/hardiksingh",
+      "pan": "JKLMN0123J",
+      "aadhaar": "990011223344",
+      "status": "Completed",
+      "recruiterId": "LOJ-STAF-2026-0E7B",
+      "recruiterName": "Rahul Bose",
+      "recruiterType": "Staff",
+      "remarks": "Candidate screened for Insurance opening. Good technical skills.",
+      "createdAt": "2026-05-05T21:06:50.834Z",
+      "updatedAt": "2026-06-16T21:06:50.834Z",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-05-05T21:06:50.834Z",
+          "user": "Rahul Bose"
+        },
+        {
+          "from": "Submitted",
+          "to": "Completed",
+          "timestamp": "2026-06-16T21:06:50.834Z",
+          "user": "Neha Gupta"
+        }
+      ]
+    },
+    {
+      "id": "cand-1784063230433-678",
+      "name": "Rohan Deshmukh",
+      "mobile": "+919900223344",
+      "email": "rohan.desh@example.com",
+      "skills": [
+        "React",
+        "Redux",
+        "Node"
+      ],
+      "experience": 3,
+      "currentCompany": "Cognizant",
+      "salary": 900000,
+      "noticePeriod": 30,
+      "resumeHash": "hash-rohan.desh@example.com-+919900223344",
+      "linkedInUri": "https://linkedin.com/in/rohandeshmukh",
+      "pan": "ABCDE9876F",
+      "aadhaar": "987654321234",
+      "remarks": "First submission",
+      "recruiterId": "LOJ-PART-2026-0001",
+      "recruiterName": "Rahul Kumar",
+      "recruiterType": "Freelancer",
+      "status": "Submitted",
+      "logs": [
+        {
+          "from": "",
+          "to": "Submitted",
+          "timestamp": "2026-07-14T21:07:10.429Z",
+          "user": "Rahul Kumar"
+        }
+      ],
+      "createdAt": "2026-07-14T21:07:10.433Z",
+      "updatedAt": "2026-07-14T21:07:10.433Z"
+    }
+  ],
+  "clients": [
+    {
+      "id": "LOJ-CLI-2026-101",
+      "name": "Acme Software",
+      "contactPerson": "John Doe",
+      "email": "recruiting@acmesoftware.com",
+      "phone": "+918041223300",
+      "invoiceBalance": 25000,
+      "agreementUrl": "#",
+      "openingsCount": 2,
+      "pastPlacements": [
+        "LOJ-CAND-2026-89410"
+      ],
+      "billingMilestones": [
+        "Milestone Q1: ₹50000 Paid",
+        "Milestone Q2: Pending"
+      ],
+      "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-CLI-2026-102",
+      "name": "MediCare Health",
+      "contactPerson": "Sarah Connor",
+      "email": "recruiting@medicarehealth.com",
+      "phone": "+918041223301",
+      "invoiceBalance": 0,
+      "agreementUrl": "#",
+      "openingsCount": 2,
+      "pastPlacements": [
+        "LOJ-CAND-2026-89411"
+      ],
+      "billingMilestones": [
+        "Milestone Q1: ₹100000 Paid",
+        "Milestone Q2: Pending"
+      ],
+      "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
+      "createdAt": "2026-07-04T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-CLI-2026-103",
+      "name": "Global Insurance Corp",
+      "contactPerson": "Steve Rogers",
+      "email": "recruiting@globalinsurancecorp.com",
+      "phone": "+918041223302",
+      "invoiceBalance": 75000,
+      "agreementUrl": "#",
+      "openingsCount": 2,
+      "pastPlacements": [
+        "LOJ-CAND-2026-89412"
+      ],
+      "billingMilestones": [
+        "Milestone Q1: ₹150000 Paid",
+        "Milestone Q2: Pending"
+      ],
+      "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
+      "createdAt": "2026-06-24T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-CLI-2026-104",
+      "name": "Zella Tech Ltd",
+      "contactPerson": "Bruce Banner",
+      "email": "recruiting@zellatechltd.com",
+      "phone": "+918041223303",
+      "invoiceBalance": 0,
+      "agreementUrl": "#",
+      "openingsCount": 2,
+      "pastPlacements": [
+        "LOJ-CAND-2026-89413"
+      ],
+      "billingMilestones": [
+        "Milestone Q1: ₹200000 Paid",
+        "Milestone Q2: Pending"
+      ],
+      "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
+      "createdAt": "2026-06-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-CLI-2026-105",
+      "name": "Apex Retail Solutions",
+      "contactPerson": "Tony Stark",
+      "email": "recruiting@apexretailsolutions.com",
+      "phone": "+918041223304",
+      "invoiceBalance": 125000,
+      "agreementUrl": "#",
+      "openingsCount": 1,
+      "pastPlacements": [
+        "LOJ-CAND-2026-89414"
+      ],
+      "billingMilestones": [
+        "Milestone Q1: ₹250000 Paid",
+        "Milestone Q2: Pending"
+      ],
+      "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
+      "createdAt": "2026-06-04T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-CLI-2026-106",
+      "name": "Turing Automotive",
+      "contactPerson": "Clark Kent",
+      "email": "recruiting@turingautomotive.com",
+      "phone": "+918041223305",
+      "invoiceBalance": 0,
+      "agreementUrl": "#",
+      "openingsCount": 1,
+      "pastPlacements": [
+        "LOJ-CAND-2026-89415"
+      ],
+      "billingMilestones": [
+        "Milestone Q1: ₹300000 Paid",
+        "Milestone Q2: Pending"
+      ],
+      "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
+      "createdAt": "2026-05-25T21:06:50.834Z"
+    }
+  ],
+  "jobOrders": [
+    {
+      "id": "LOJ-JOB-2026-001",
+      "position": "Senior React Developer",
+      "department": "IT",
+      "clientId": "LOJ-CLI-2026-101",
+      "clientName": "Acme Software",
+      "location": "Bengaluru",
+      "salaryBracket": "18 - 24 LPA",
+      "experienceRequired": "5-8 Years",
+      "skillTags": [
+        "React",
+        "Next.js",
+        "Tailwind"
+      ],
+      "totalOpenings": 3,
+      "priorityIndex": "High",
+      "hiringManager": "Marcus Aurelius",
+      "assignedStaff": [
+        "Neha Gupta",
+        "Vikram Singh"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "LOJ-JOB-2026-002",
+      "position": "Data Scientist",
+      "department": "IT",
+      "clientId": "LOJ-CLI-2026-101",
+      "clientName": "Acme Software",
+      "location": "Remote",
+      "salaryBracket": "22 - 30 LPA",
+      "experienceRequired": "4+ Years",
+      "skillTags": [
+        "Python",
+        "PyTorch",
+        "SQL"
+      ],
+      "totalOpenings": 1,
+      "priorityIndex": "High",
+      "hiringManager": "Marcus Aurelius",
+      "assignedStaff": [
+        "Rohan Joshi"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "LOJ-JOB-2026-003",
+      "position": "Head Nurse Nurse Practitioner",
+      "department": "Healthcare",
+      "clientId": "LOJ-CLI-2026-102",
+      "clientName": "MediCare Health",
+      "location": "Mumbai",
+      "salaryBracket": "6 - 9 LPA",
+      "experienceRequired": "5+ Years",
+      "skillTags": [
+        "ICU Care",
+        "Administration"
+      ],
+      "totalOpenings": 5,
+      "priorityIndex": "Medium",
+      "hiringManager": "Florence Nightingale",
+      "assignedStaff": [
+        "Snehal Sawant"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "LOJ-JOB-2026-004",
+      "position": "Underwriting Lead",
+      "department": "Insurance",
+      "clientId": "LOJ-CLI-2026-103",
+      "clientName": "Global Insurance Corp",
+      "location": "Delhi NCR",
+      "salaryBracket": "12 - 16 LPA",
+      "experienceRequired": "6-9 Years",
+      "skillTags": [
+        "Risk Assessment",
+        "Underwriting"
+      ],
+      "totalOpenings": 2,
+      "priorityIndex": "Medium",
+      "hiringManager": "Tony Stark",
+      "assignedStaff": [
+        "Neha Gupta"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "LOJ-JOB-2026-005",
+      "position": "Backend Node Engineer",
+      "department": "IT",
+      "clientId": "LOJ-CLI-2026-104",
+      "clientName": "Zella Tech Ltd",
+      "location": "Hyderabad",
+      "salaryBracket": "10 - 15 LPA",
+      "experienceRequired": "3-6 Years",
+      "skillTags": [
+        "Node.js",
+        "Express",
+        "MongoDB"
+      ],
+      "totalOpenings": 2,
+      "priorityIndex": "Low",
+      "hiringManager": "Bruce Banner",
+      "assignedStaff": [
+        "Vivek Sharma"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "LOJ-JOB-2026-006",
+      "position": "Retail Ops Specialist",
+      "department": "Sales",
+      "clientId": "LOJ-CLI-2026-105",
+      "clientName": "Apex Retail Solutions",
+      "location": "Pune",
+      "salaryBracket": "8 - 12 LPA",
+      "experienceRequired": "2-4 Years",
+      "skillTags": [
+        "Inventory",
+        "Sales Management"
+      ],
+      "totalOpenings": 4,
+      "priorityIndex": "Medium",
+      "hiringManager": "Clark Kent",
+      "assignedStaff": [
+        "Preeti Sen"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "LOJ-JOB-2026-007",
+      "position": "Embedded Systems Engineer",
+      "department": "Manufacturing",
+      "clientId": "LOJ-CLI-2026-106",
+      "clientName": "Turing Automotive",
+      "location": "Chennai",
+      "salaryBracket": "15 - 20 LPA",
+      "experienceRequired": "4+ Years",
+      "skillTags": [
+        "C++",
+        "Microcontrollers",
+        "RTOS"
+      ],
+      "totalOpenings": 1,
+      "priorityIndex": "High",
+      "hiringManager": "Nikola Tesla",
+      "assignedStaff": [
+        "Kunal Shah"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "LOJ-JOB-2026-008",
+      "position": "Leadership Principal Consultant",
+      "department": "Leadership",
+      "clientId": "LOJ-CLI-2026-104",
+      "clientName": "Zella Tech Ltd",
+      "location": "Bengaluru",
+      "salaryBracket": "45 - 60 LPA",
+      "experienceRequired": "15+ Years",
+      "skillTags": [
+        "SaaS Growth",
+        "Strategic Planning"
+      ],
+      "totalOpenings": 1,
+      "priorityIndex": "High",
+      "hiringManager": "Bill Gates",
+      "assignedStaff": [
+        "Alok Sharma",
+        "Vikram Singh"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "LOJ-JOB-2026-009",
+      "position": "Quality Control Lead",
+      "department": "Healthcare",
+      "clientId": "LOJ-CLI-2026-102",
+      "clientName": "MediCare Health",
+      "location": "Chennai",
+      "salaryBracket": "7 - 10 LPA",
+      "experienceRequired": "4+ Years",
+      "skillTags": [
+        "Clinical Lab",
+        "Auditing"
+      ],
+      "totalOpenings": 2,
+      "priorityIndex": "Low",
+      "hiringManager": "Florence Nightingale",
+      "assignedStaff": [
+        "Meera Nair"
+      ],
+      "status": "Active"
+    },
+    {
+      "id": "LOJ-JOB-2026-010",
+      "position": "Insurance Claims Executive",
+      "department": "Insurance",
+      "clientId": "LOJ-CLI-2026-103",
+      "clientName": "Global Insurance Corp",
+      "location": "Kolkata",
+      "salaryBracket": "4 - 6 LPA",
+      "experienceRequired": "1-3 Years",
+      "skillTags": [
+        "Claims Settlement"
+      ],
+      "totalOpenings": 8,
+      "priorityIndex": "High",
+      "hiringManager": "Steve Rogers",
+      "assignedStaff": [
+        "Rahul Bose"
+      ],
+      "status": "Active"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "LOJ-TSK-2026-001",
+      "title": "Verify current salary slips",
+      "candidateId": "LOJ-CAND-2026-89411",
+      "candidateName": "Sneha Rao",
+      "type": "Verify Salary",
+      "assignedTo": "Neha Gupta",
+      "status": "Pending",
+      "dueDate": "2026-07-15T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-TSK-2026-002",
+      "title": "Call candidate for notice confirmation",
+      "candidateId": "LOJ-CAND-2026-89410",
+      "candidateName": "Amit Verma",
+      "type": "Call Candidate",
+      "assignedTo": "Rohan Joshi",
+      "status": "Pending",
+      "dueDate": "2026-07-16T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-TSK-2026-003",
+      "title": "Arrange L1 Interview round",
+      "candidateId": "LOJ-CAND-2026-89411",
+      "candidateName": "Sneha Rao",
+      "type": "Arrange Interview",
+      "assignedTo": "Neha Gupta",
+      "status": "Completed",
+      "dueDate": "2026-07-13T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-TSK-2026-004",
+      "title": "Collect PAN/Aadhaar documents",
+      "candidateId": "LOJ-CAND-2026-89412",
+      "candidateName": "Vikram Patel",
+      "type": "Collect Documents",
+      "assignedTo": "Snehal Sawant",
+      "status": "Pending",
+      "dueDate": "2026-07-17T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-TSK-2026-005",
+      "title": "Send reminder: Offer expiring tomorrow",
+      "candidateId": "LOJ-CAND-2026-89414",
+      "candidateName": "Praveen Sen",
+      "type": "Client Reminder",
+      "assignedTo": "Neha Gupta",
+      "status": "Pending",
+      "dueDate": "2026-07-15T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-TSK-2026-006",
+      "title": "Follow-up regarding feedback scores",
+      "candidateId": "LOJ-CAND-2026-89418",
+      "candidateName": "Rohit Balakrishnan",
+      "type": "Follow-up",
+      "assignedTo": "Rahul Bose",
+      "status": "Pending",
+      "dueDate": "2026-07-14T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-TSK-2026-007",
+      "title": "Confirm onboarding coordinates",
+      "candidateId": "LOJ-CAND-2026-89413",
+      "candidateName": "Megha Nair",
+      "type": "Collect Documents",
+      "assignedTo": "Neha Gupta",
+      "status": "Completed",
+      "dueDate": "2026-07-14T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-TSK-2026-008",
+      "title": "Call candidate to discuss L2 schedule",
+      "candidateId": "LOJ-CAND-2026-89420",
+      "candidateName": "Aditya Birla",
+      "type": "Call Candidate",
+      "assignedTo": "Vikram Singh",
+      "status": "Pending",
+      "dueDate": "2026-07-15T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-TSK-2026-009",
+      "title": "Verify client placement agreement details",
+      "candidateId": "LOJ-CAND-2026-89413",
+      "candidateName": "Megha Nair",
+      "type": "Verify Salary",
+      "assignedTo": "Alok Sharma",
+      "status": "Completed",
+      "dueDate": "2026-07-14T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-TSK-2026-010",
+      "title": "Arrange onboarding check-in call",
+      "candidateId": "LOJ-CAND-2026-89413",
+      "candidateName": "Megha Nair",
+      "type": "Follow-up",
+      "assignedTo": "Priya Iyer",
+      "status": "Pending",
+      "dueDate": "2026-07-19T21:06:50.834Z",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    }
+  ],
+  "commissionConfigs": [
+    {
+      "id": "comm-1",
+      "category": "IT Hiring",
+      "type": "Fixed",
+      "value": 5000
+    },
+    {
+      "id": "comm-2",
+      "category": "Healthcare",
+      "type": "Fixed",
+      "value": 3500
+    },
+    {
+      "id": "comm-3",
+      "category": "Insurance",
+      "type": "Fixed",
+      "value": 2500
+    },
+    {
+      "id": "comm-4",
+      "category": "Leadership",
+      "type": "Fixed",
+      "value": 25000
+    }
+  ],
+  "commissionPayouts": [
+    {
+      "id": "LOJ-PAY-2026-55801",
+      "candidateId": "LOJ-CAND-2026-89412",
+      "candidateName": "Vikram Patel",
+      "recruiterId": "LOJ-PART-2026-0002",
+      "recruiterName": "Anita Desai",
+      "amount": 3500,
+      "tds": 350,
+      "gst": 0,
+      "netPayout": 3150,
+      "status": "Approved",
+      "utr": "UTR998877112",
+      "invoiceUrl": "#",
+      "createdAt": "2026-07-12T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-PAY-2026-55802",
+      "candidateId": "LOJ-CAND-2026-89410",
+      "candidateName": "Amit Verma",
+      "recruiterId": "LOJ-PART-2026-0001",
+      "recruiterName": "Rahul Kumar",
+      "amount": 5000,
+      "tds": 500,
+      "gst": 0,
+      "netPayout": 4500,
+      "status": "Paid",
+      "utr": "UTR112233445",
+      "invoiceUrl": "#",
+      "createdAt": "2026-06-29T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-PAY-2026-55803",
+      "candidateId": "LOJ-CAND-2026-89414",
+      "candidateName": "Praveen Sen",
+      "recruiterId": "LOJ-PART-2026-0003",
+      "recruiterName": "Amit Trivedi",
+      "amount": 25000,
+      "tds": 2500,
+      "gst": 4500,
+      "netPayout": 27000,
+      "status": "Pending Approval",
+      "utr": "",
+      "invoiceUrl": "",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-PAY-2026-55804",
+      "candidateId": "LOJ-CAND-2026-89416",
+      "candidateName": "Karthik Raja",
+      "recruiterId": "LOJ-PART-2026-0004",
+      "recruiterName": "Divya Teja",
+      "amount": 5000,
+      "tds": 500,
+      "gst": 0,
+      "netPayout": 4500,
+      "status": "Pending Approval",
+      "utr": "",
+      "invoiceUrl": "",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    },
+    {
+      "id": "LOJ-PAY-2026-55805",
+      "candidateId": "LOJ-CAND-2026-89423",
+      "candidateName": "Kavita Krishnamurthy",
+      "recruiterId": "LOJ-PART-2026-0007",
+      "recruiterName": "Virat Kohli",
+      "amount": 3500,
+      "tds": 350,
+      "gst": 0,
+      "netPayout": 3150,
+      "status": "Approved",
+      "utr": "",
+      "invoiceUrl": "#",
+      "createdAt": "2026-07-14T21:06:50.834Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "log-1",
+      "userId": "LOJ-STAF-2026-0E4B",
+      "userName": "Alok Sharma",
+      "userRole": "Super Admin",
+      "action": "SYSTEM_INITIALIZATION",
+      "details": "Hydrated system demo database with 31 seed profiles and operational ledgers",
+      "timestamp": "2026-07-09T21:06:50.834Z",
+      "ip": "127.0.0.1",
+      "userAgent": "Mozilla/5.0"
+    },
+    {
+      "id": "log-2",
+      "userId": "LOJ-PART-2026-0001",
+      "userName": "Rahul Kumar",
+      "userRole": "Freelancer",
+      "action": "CREATE_CANDIDATE",
+      "details": "Sourced candidate Amit Verma via resume AI parser ingestion",
+      "timestamp": "2026-07-10T21:06:50.834Z",
+      "ip": "192.168.1.1",
+      "userAgent": "Chrome/120"
+    },
+    {
+      "id": "log-3",
+      "userId": "LOJ-STAF-2026-0E6A",
+      "userName": "Neha Gupta",
+      "userRole": "Recruiter (Internal Staff)",
+      "action": "UPDATE_CANDIDATE",
+      "details": "Transitioned Amit Verma: Submitted -> Sent To Client",
+      "timestamp": "2026-07-11T21:06:50.834Z",
+      "ip": "10.0.2.14",
+      "userAgent": "Safari/17"
+    },
+    {
+      "id": "log-4",
+      "userId": "LOJ-STAF-2026-0E9A",
+      "userName": "Priya Iyer",
+      "userRole": "Finance",
+      "action": "UPDATE_PAYOUT_STATUS",
+      "details": "Approved payment tranche for candidate Amit Verma (₹4,500 net)",
+      "timestamp": "2026-07-13T21:06:50.834Z",
+      "ip": "192.168.20.100",
+      "userAgent": "Edge/120"
+    },
+    {
+      "id": "audi-1784063230437-552",
+      "userId": "LOJ-PART-2026-0001",
+      "userName": "Rahul Kumar",
+      "userRole": "Freelancer",
+      "action": "CREATE_CANDIDATE",
+      "details": "Submitted candidate Rohan Deshmukh (rohan.desh@example.com)",
+      "timestamp": "2026-07-14T21:07:10.435Z",
+      "ip": "::1",
+      "userAgent": "Node/NextJS",
+      "oldValue": null,
+      "newValue": "{\"id\":\"cand-1784063230433-678\",\"name\":\"Rohan Deshmukh\",\"mobile\":\"+919900223344\",\"email\":\"rohan.desh@example.com\",\"skills\":[\"React\",\"Redux\",\"Node\"],\"experience\":3,\"currentCompany\":\"Cognizant\",\"salary\":900000,\"noticePeriod\":30,\"resumeHash\":\"hash-rohan.desh@example.com-+919900223344\",\"linkedInUri\":\"https://linkedin.com/in/rohandeshmukh\",\"pan\":\"ABCDE9876F\",\"aadhaar\":\"987654321234\",\"remarks\":\"First submission\",\"recruiterId\":\"LOJ-PART-2026-0001\",\"recruiterName\":\"Rahul Kumar\",\"recruiterType\":\"Freelancer\",\"status\":\"Submitted\",\"logs\":[{\"from\":\"\",\"to\":\"Submitted\",\"timestamp\":\"2026-07-14T21:07:10.429Z\",\"user\":\"Rahul Kumar\"}],\"createdAt\":\"2026-07-14T21:07:10.433Z\",\"updatedAt\":\"2026-07-14T21:07:10.433Z\"}",
+      "createdAt": "2026-07-14T21:07:10.437Z",
+      "updatedAt": "2026-07-14T21:07:10.437Z"
+    }
+  ]
+}
