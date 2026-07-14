@@ -50,6 +50,15 @@ async function runTests() {
   let freelancerCookie = '';
 
   try {
+    // Hydrate database to reset state before running tests
+    console.log('Clearing and Hydrating Database Seeds...');
+    const hydrateRes = await makeRequest(`${BASE_URL}/api/auth`, 'POST', {}, { action: 'hydrate' });
+    if (hydrateRes.status === 200 && hydrateRes.body.success) {
+      console.log('✔ Database seeds hydrated successfully.');
+    } else {
+      throw new Error('Database hydration failed.');
+    }
+
     // ----------------------------------------------------
     // TEST 1: Verifying session behavior (Login Gate)
     // ----------------------------------------------------
