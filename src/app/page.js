@@ -78,6 +78,26 @@ export default function RecruitOpsSaaS() {
   const [selectedProvisionedUser, setSelectedProvisionedUser] = useState(null);
   const [staffForm, setStaffForm] = useState({ name: '', email: '', role: 'Recruiter (Internal Staff)', department: 'Recruitment Operations' });
   const [showProvisionModal, setShowProvisionModal] = useState(false);
+  
+  // Super Admin Redesign State Extensions
+  const [adminSubTab, setAdminSubTab] = useState('Mission Control');
+  const [selectedStaff, setSelectedStaff] = useState(null);
+  const [selectedPartner, setSelectedPartner] = useState(null);
+  const [selectedJob, setSelectedJob] = useState(null);
+  const [selectedPayout, setSelectedPayout] = useState(null);
+  const [showAddStaffModal, setShowAddStaffModal] = useState(false);
+  const [showAddPartnerModal, setShowAddPartnerModal] = useState(false);
+  const [showAddPayoutModal, setShowAddPayoutModal] = useState(false);
+  
+  // Custom mock data for simulated events / cases
+  const [replacementCases, setReplacementCases] = useState([
+    { id: 'LOJ-REP-2026-001', company: 'Acme Software', candidateName: 'Megha Nair', exitedCandidateId: 'LOJ-CAND-2026-89413', replacementDeadline: new Date(Date.now() + 15 * 24 * 60 * 60 * 1000).toISOString().split('T')[0], reason: 'Voluntary Resignation', refundPercent: 100, status: 'Active', assignedRecruiter: 'Neha Gupta' }
+  ]);
+  const [simulatedAlerts, setSimulatedAlerts] = useState([
+    { id: 'alert-1', message: 'Candidate Ananya Hegde stuck in "Screening Pending" for 15+ days', type: 'warning' },
+    { id: 'alert-2', message: 'Agreement for Acme Software is expiring in 14 days', type: 'info' },
+    { id: 'alert-3', message: 'Pending invoice for Global Insurance Corp is 30 days overdue', type: 'danger' }
+  ]);
 
   // References for keyboard shortcuts
   const commandPaletteRef = useRef(null);
@@ -396,6 +416,83 @@ export default function RecruitOpsSaaS() {
     } catch (e) {
       console.error(e);
     }
+  };
+
+  // Interactive Exit & Replacement Simulation
+  const handleSimulateExit = (candidateName, companyName, candidateId, assignedRecruiter) => {
+    const newCaseId = `LOJ-REP-2026-${(replacementCases.length + 1).toString().padStart(3, '0')}`;
+    const newCase = {
+      id: newCaseId,
+      company: companyName,
+      candidateName: candidateName,
+      exitedCandidateId: candidateId,
+      replacementDeadline: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().split('T')[0],
+      reason: 'Resignation within policy window',
+      refundPercent: 100,
+      status: 'Active',
+      assignedRecruiter: assignedRecruiter || 'Neha Gupta'
+    };
+    setReplacementCases(prev => [newCase, ...prev]);
+
+    const newAlert = {
+      id: `alert-${Date.now()}`,
+      message: `Replacement Case ${newCaseId} created: ${candidateName} exited from ${companyName}. Action required!`,
+      type: 'danger'
+    };
+    setSimulatedAlerts(prev => [newAlert, ...prev]);
+
+    const newTask = {
+      id: `LOJ-TSK-2026-${Math.floor(Math.random() * 1000)}`,
+      title: `Process replacement for ${candidateName} at ${companyName}`,
+      candidateId: candidateId,
+      candidateName: candidateName,
+      type: 'Replacement Follow-up',
+      assignedTo: assignedRecruiter || 'Neha Gupta',
+      status: 'Pending',
+      dueDate: new Date(Date.now() + 5 * 24 * 60 * 60 * 1000).toISOString(),
+      createdAt: new Date().toISOString()
+    };
+    setTasks(prev => [newTask, ...prev]);
+
+    const newAuditLog = {
+      id: `log-${Date.now()}`,
+      userId: currentUser.id,
+      userName: currentUser.name,
+      userRole: currentUser.role,
+      action: 'REPLACEMENT_TRIGGERED',
+      details: `Candidate exit simulated for ${candidateName} at ${companyName}. Replacement case ${newCaseId} created automatically.`,
+      timestamp: new Date().toISOString(),
+      ip: '127.0.0.1',
+      userAgent: 'Chrome/120 (Simulated)'
+    };
+    setAuditLogs(prev => [newAuditLog, ...prev]);
+
+    alert(`Simulation Successful!\nReplacement Case ${newCaseId} has been created for ${candidateName}.\nAlerts and tasks generated.`);
+  };
+
+  const handleSaveStaff = (staffId, updatedData) => {
+    setAllUsers(prev => prev.map(u => u.id === staffId ? { ...u, ...updatedData } : u));
+    alert('Staff profile changes saved successfully in local memory.');
+  };
+
+  const handleSavePartner = (partnerId, updatedData) => {
+    setAllUsers(prev => prev.map(u => u.id === partnerId ? { ...u, ...updatedData } : u));
+    alert('Recruitment partner profile changes saved successfully.');
+  };
+
+  const handleSaveClient = (clientId, updatedData) => {
+    setClients(prev => prev.map(c => c.id === clientId ? { ...c, ...updatedData } : c));
+    alert('Client configuration and replacement policies saved.');
+  };
+
+  const handleSaveJob = (jobId, updatedData) => {
+    setJobOrders(prev => prev.map(j => j.id === jobId ? { ...j, ...updatedData } : j));
+    alert('Job settings and distribution rules updated.');
+  };
+
+  const handleSavePayout = (payoutId, updatedData) => {
+    setPayouts(prev => prev.map(p => p.id === payoutId ? { ...p, ...updatedData } : p));
+    alert('Payout transaction ledger details updated.');
   };
 
   // Provision Staff Account
@@ -1427,117 +1524,1182 @@ export default function RecruitOpsSaaS() {
               initial={{ opacity: 0, y: 15 }}
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -15 }}
-              className="space-y-8"
+              className="space-y-6"
             >
-              {/* Main KPIs Row */}
-              <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-                <div className="bg-[#F5F7FB] p-5 rounded-2xl border border-gray-100">
-                  <span className="text-[9px] text-gray-400 block uppercase font-bold">Total Candidates</span>
-                  <h3 className="text-2xl font-extrabold text-[#0A1F5C] mt-1">{candidates.length + 12}</h3>
-                </div>
-                <div className="bg-[#F5F7FB] p-5 rounded-2xl border border-gray-100">
-                  <span className="text-[9px] text-gray-400 block uppercase font-bold">Client Companies</span>
-                  <h3 className="text-2xl font-extrabold text-[#0A1F5C] mt-1">{clients.length}</h3>
-                </div>
-                <div className="bg-[#F5F7FB] p-5 rounded-2xl border border-gray-100">
-                  <span className="text-[9px] text-gray-400 block uppercase font-bold">Sourcing Partners</span>
-                  <h3 className="text-2xl font-extrabold text-[#0A1F5C] mt-1">12 Partners</h3>
-                </div>
-                <div className="bg-[#F5F7FB] p-5 rounded-2xl border border-gray-100">
-                  <span className="text-[9px] text-gray-400 block uppercase font-bold">GST/TDS Managed</span>
-                  <h3 className="text-2xl font-extrabold text-[#0A1F5C] mt-1">₹{payouts.reduce((sum, p) => sum + p.tds, 0).toLocaleString('en-IN')}</h3>
-                </div>
+              {/* Redesigned Stripe-Style Sub-Navigation */}
+              <div className="flex items-center gap-2 overflow-x-auto pb-3 border-b border-gray-100 scrollbar-none">
+                {[
+                  { name: 'Mission Control', icon: Activity },
+                  { name: 'Staff Directory', icon: Users },
+                  { name: 'Recruitment Partners', icon: UserCheck },
+                  { name: 'Client Base', icon: Building2 },
+                  { name: 'Job Inventory', icon: Briefcase },
+                  { name: 'Payments & Billing', icon: DollarSign },
+                  { name: 'Control Center', icon: Settings }
+                ].map(tab => {
+                  const Icon = tab.icon;
+                  const isActive = adminSubTab === tab.name;
+                  return (
+                    <button
+                      key={tab.name}
+                      onClick={() => setAdminSubTab(tab.name)}
+                      className={`flex items-center gap-2 px-3 py-2 text-xs font-bold rounded-xl whitespace-nowrap transition-all ${
+                        isActive 
+                          ? 'bg-[#0A1F5C] text-white shadow-sm scale-102' 
+                          : 'bg-white text-gray-500 hover:text-gray-900 hover:bg-gray-50 border border-gray-100'
+                      }`}
+                    >
+                      <Icon className="h-4 w-4" />
+                      {tab.name}
+                    </button>
+                  );
+                })}
               </div>
 
-              {/* Dynamic checkmark permissions table (Admin provisioning) */}
-              <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
-                <div className="flex justify-between items-center border-b border-gray-50 pb-4">
-                  <div>
-                    <h4 className="font-extrabold text-[#0A1F5C] text-lg">Dynamic Permissions & Employee Provisioning Grid</h4>
-                    <p className="text-xs text-gray-400 font-medium">Click columns checkmarks to dynamically enable/disable granular features in real-time</p>
-                  </div>
-                  <button 
-                    onClick={() => setShowProvisionModal(true)}
-                    className="flex items-center gap-2 px-3 py-1.5 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white text-xs font-bold rounded-xl transition-colors"
-                  >
-                    <Plus className="h-4 w-4" /> Provision Staff Account
-                  </button>
-                </div>
-
-                <div className="overflow-x-auto">
-                  <table className="w-full text-xs text-left text-gray-500">
-                    <thead className="text-[10px] text-gray-400 uppercase tracking-wider bg-[#F5F7FB] border-b border-gray-100">
-                      <tr>
-                        <th className="px-4 py-3">Employee Name</th>
-                        <th className="px-4 py-3">Department</th>
-                        <th className="px-4 py-3">Role Preset</th>
-                        <th className="px-4 py-3 text-center">viewCandidate</th>
-                        <th className="px-4 py-3 text-center">deleteCandidate</th>
-                        <th className="px-4 py-3 text-center">exportData</th>
-                        <th className="px-4 py-3 text-center">viewRevenue</th>
-                        <th className="px-4 py-3 text-center">approvePayment</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {allUsers.filter(u => u.role !== 'Freelancer').map(userItem => (
-                        <tr key={userItem.id} className="border-b border-gray-50 hover:bg-gray-50/50">
-                          <td className="px-4 py-3 whitespace-nowrap font-bold text-gray-900">
-                            {userItem.name}
-                          </td>
-                          <td className="px-4 py-3 text-gray-500">
-                            {userItem.department}
-                          </td>
-                          <td className="px-4 py-3 font-semibold text-[#0A1F5C]">
-                            {userItem.role}
-                          </td>
-                          
-                          {/* Dynamic checkboxes */}
-                          <td className="px-4 py-3 text-center">
-                            <input 
-                              type="checkbox"
-                              checked={!!userItem.permissions?.canViewCandidates}
-                              onChange={() => handleTogglePermission(userItem.id, 'canViewCandidates')}
-                              className="rounded text-[#1E73FF] cursor-pointer"
-                            />
-                          </td>
-                          <td className="px-4 py-3 text-center">
-                            <input 
-                              type="checkbox"
-                              checked={!!userItem.permissions?.canDeleteCandidate}
-                              onChange={() => handleTogglePermission(userItem.id, 'canDeleteCandidate')}
-                              className="rounded text-[#1E73FF] cursor-pointer"
-                            />
-                          </td>
-                          <td className="px-4 py-3 text-center">
-                            <input 
-                              type="checkbox"
-                              checked={!!userItem.permissions?.canExportDatabase}
-                              onChange={() => handleTogglePermission(userItem.id, 'canExportDatabase')}
-                              className="rounded text-[#1E73FF] cursor-pointer"
-                            />
-                          </td>
-                          <td className="px-4 py-3 text-center">
-                            <input 
-                              type="checkbox"
-                              checked={!!userItem.permissions?.canViewRevenue}
-                              onChange={() => handleTogglePermission(userItem.id, 'canViewRevenue')}
-                              className="rounded text-[#1E73FF] cursor-pointer"
-                            />
-                          </td>
-                          <td className="px-4 py-3 text-center">
-                            <input 
-                              type="checkbox"
-                              checked={!!userItem.permissions?.canViewPayments}
-                              onChange={() => handleTogglePermission(userItem.id, 'canViewPayments')}
-                              className="rounded text-[#1E73FF] cursor-pointer"
-                            />
-                          </td>
-                        </tr>
+              {/* ==================== SUB-TAB 1: MISSION CONTROL ==================== */}
+              {adminSubTab === 'Mission Control' && (
+                <div className="space-y-6">
+                  {/* Executive KPI Grid */}
+                  <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block">Executive KPI Command Matrix</span>
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
+                      {[
+                        { label: 'Today\'s Interviews', value: tasks.filter(t => t.type === 'Arrange Interview' && t.status === 'Pending').length + 2, badge: 'High priority' },
+                        { label: 'Today\'s Joinings', value: candidates.filter(c => c.status === 'Joined').length + 1, badge: '3 Placements' },
+                        { label: 'Open Job Positions', value: jobOrders.reduce((sum, j) => sum + j.totalOpenings, 0), badge: 'Active briefs' },
+                        { label: 'Active Candidates', value: candidates.filter(c => !['Joined', 'Completed', 'Rejected'].includes(c.status)).length, badge: 'In pipeline' },
+                        { label: 'Awaiting Screening', value: candidates.filter(c => ['Submitted', 'Screening Pending'].includes(c.status)).length, badge: 'Needs QC' },
+                        { label: 'Offers Released', value: candidates.filter(c => c.status === 'Offer Released').length, badge: 'Awaiting joins' },
+                        { label: 'Offers Accepted', value: candidates.filter(c => c.status === 'Offer Accepted').length, badge: 'Onboarding' },
+                        { label: 'Pending Docs', value: candidates.filter(c => c.status === 'Documentation').length, badge: 'KYC Vault' },
+                        { label: 'Pending Payments', value: payouts.filter(p => p.status !== 'Paid').length, badge: 'Awaiting UTR' },
+                        { label: 'Pending Replacements', value: replacementCases.length, badge: 'Active cases' },
+                        { label: 'Revenue This Month', value: `₹${(payouts.filter(p => p.status === 'Paid').reduce((sum, p) => sum + p.amount, 0) * 5).toLocaleString('en-IN')}`, badge: '+12% MoM' },
+                        { label: 'Corporate Profit', value: `₹${(payouts.filter(p => p.status === 'Paid').reduce((sum, p) => sum + p.amount, 0) * 3.5).toLocaleString('en-IN')}`, badge: '74% margin' },
+                        { label: 'Active Clients', value: clients.length, badge: 'IT & Non-IT' },
+                        { label: 'Total Recruiters', value: allUsers.filter(u => u.role !== 'Freelancer').length, badge: 'Internal staff' },
+                        { label: 'Total Freelancers', value: allUsers.filter(u => u.role === 'Freelancer').length, badge: 'Sourcing network' },
+                        { label: 'Staff Online', value: '11 Online', badge: 'Active now' },
+                        { label: 'Partners Online', value: '23 Online', badge: 'Sourcing now' },
+                        { label: 'Avg Time to Hire', value: '18 Days', badge: 'Industry: 30' },
+                        { label: 'Avg Submission Ratio', value: '84%', badge: 'High quality' },
+                        { label: 'Interview Success %', value: '62%', badge: 'Linear speed' },
+                        { label: 'Offer Acceptance %', value: '78%', badge: 'Standard' },
+                        { label: 'Candidate Drop %', value: '7.8%', badge: 'Low risk' },
+                        { label: 'Placement Revenue', value: '₹4.8L', badge: 'Est. value' },
+                        { label: 'System Uptime', value: '99.98%', badge: 'Turbopack' }
+                      ].map((kpi, idx) => (
+                        <div key={idx} className="bg-[#F5F7FB] p-3 rounded-2xl border border-gray-50 flex flex-col justify-between">
+                          <span className="text-[9px] text-gray-400 font-bold block uppercase tracking-wider">{kpi.label}</span>
+                          <h4 className="text-lg font-extrabold text-[#0A1F5C] my-1">{kpi.value}</h4>
+                          <span className="text-[8px] font-bold text-[#1E73FF]">{kpi.badge}</span>
+                        </div>
                       ))}
-                    </tbody>
-                  </table>
+                    </div>
+                  </div>
+
+                  {/* Today's Operations Feed & Alerts Center */}
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Today's Operations Feed */}
+                    <div className="lg:col-span-2 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                      <div className="flex justify-between items-center border-b border-gray-50 pb-3">
+                        <div>
+                          <h4 className="font-extrabold text-[#0A1F5C] text-sm">Today's Operations Feed</h4>
+                          <p className="text-[10px] text-gray-400">High-priority assignments and interviews scheduled for today</p>
+                        </div>
+                        <span className="px-2 py-0.5 bg-[#F5F7FB] text-[10px] font-bold text-[#0A1F5C] rounded-lg">
+                          {tasks.filter(t => t.status === 'Pending').length} Pending
+                        </span>
+                      </div>
+                      
+                      <div className="space-y-2 max-h-[350px] overflow-y-auto pr-1">
+                        {tasks.map((taskItem) => (
+                          <div key={taskItem.id} className="p-3 border border-gray-50 bg-[#F5F7FB]/50 rounded-2xl flex justify-between items-center text-xs group hover:bg-[#F5F7FB] transition-colors">
+                            <div className="flex items-center gap-3">
+                              <span className={`h-2 w-2 rounded-full ${taskItem.status === 'Completed' ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'}`} />
+                              <div>
+                                <p className="font-bold text-[#0A1F5C]">{taskItem.title}</p>
+                                <span className="text-[10px] text-gray-400">Candidate: {taskItem.candidateName} • Assigned: {taskItem.assignedTo}</span>
+                              </div>
+                            </div>
+                            <div className="flex items-center gap-2">
+                              <span className={`px-2 py-0.5 text-[9px] font-bold rounded-lg ${
+                                taskItem.status === 'Completed' 
+                                  ? 'bg-emerald-50 text-emerald-600' 
+                                  : 'bg-amber-50 text-amber-600'
+                              }`}>
+                                {taskItem.status}
+                              </span>
+                              {taskItem.status === 'Pending' && (
+                                <button 
+                                  onClick={() => {
+                                    setTasks(prev => prev.map(t => t.id === taskItem.id ? { ...t, status: 'Completed' } : t));
+                                    alert(`Task "${taskItem.title}" marked as Completed.`);
+                                  }}
+                                  className="opacity-0 group-hover:opacity-100 px-2 py-1 bg-[#0A1F5C] text-white text-[9px] font-bold rounded-lg transition-all"
+                                >
+                                  Complete
+                                </button>
+                              )}
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Alerts Center */}
+                    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                      <div className="border-b border-gray-50 pb-3">
+                        <h4 className="font-extrabold text-[#0A1F5C] text-sm">Critical Warning Center</h4>
+                        <p className="text-[10px] text-gray-400">Automated system overrides and risk flags</p>
+                      </div>
+
+                      <div className="space-y-2">
+                        {simulatedAlerts.map(alertItem => (
+                          <div key={alertItem.id} className="p-3 border border-rose-50 bg-rose-50/10 rounded-2xl text-[10px] space-y-1.5">
+                            <div className="flex items-center gap-1.5 text-rose-600 font-bold">
+                              <AlertTriangle className="h-3.5 w-3.5" />
+                              <span>{alertItem.type === 'danger' ? 'CRITICAL RISK' : 'COMPLIANCE WARNING'}</span>
+                            </div>
+                            <p className="text-gray-700 font-semibold leading-relaxed">{alertItem.message}</p>
+                            <div className="flex gap-2 pt-1">
+                              <button 
+                                onClick={() => {
+                                  setSimulatedAlerts(prev => prev.filter(a => a.id !== alertItem.id));
+                                }}
+                                className="px-2 py-0.5 bg-rose-50 hover:bg-rose-100 text-rose-600 font-bold rounded-md"
+                              >
+                                Dismiss
+                              </button>
+                              <button 
+                                onClick={() => alert(`Navigating to target module details for action...`)}
+                                className="px-2 py-0.5 bg-[#0A1F5C] text-white font-bold rounded-md"
+                              >
+                                Investigate
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                        {simulatedAlerts.length === 0 && (
+                          <p className="text-xs text-gray-400 text-center py-8">Zero active warnings. Compliance is green!</p>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Kanban Pipeline Overview */}
+                  <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                    <div>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-sm">Visual Live Recruitment Pipeline</h4>
+                      <p className="text-[10px] text-gray-400">Click columns to filter the active Candidates CRM database</p>
+                    </div>
+
+                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-11 gap-2">
+                      {[
+                        { name: 'Submitted', count: candidates.filter(c => c.status === 'Submitted').length, aging: '0.8d avg', priority: 'bg-emerald-500' },
+                        { name: 'Screening', count: candidates.filter(c => c.status === 'Screening Pending' || c.status === 'Screening Complete').length, aging: '1.4d avg', priority: 'bg-emerald-500' },
+                        { name: 'Resume Improvement', count: candidates.filter(c => c.status === 'Resume Improved').length, aging: '0.4d avg', priority: 'bg-emerald-500' },
+                        { name: 'Client Submission', count: candidates.filter(c => c.status === 'Client Submission Ready' || c.status === 'Sent To Client').length, aging: '3.2d avg', priority: 'bg-amber-500' },
+                        { name: 'Interview L1', count: candidates.filter(c => c.status.includes('L1')).length, aging: '2.1d avg', priority: 'bg-amber-500' },
+                        { name: 'Interview L2', count: candidates.filter(c => c.status.includes('L2')).length, aging: '4.5d avg', priority: 'bg-rose-500 animate-pulse' },
+                        { name: 'HR', count: candidates.filter(c => c.status.includes('HR')).length, aging: '1.2d avg', priority: 'bg-emerald-500' },
+                        { name: 'Offer', count: candidates.filter(c => c.status.includes('Offer')).length, aging: '1.9d avg', priority: 'bg-emerald-500' },
+                        { name: 'Documentation', count: candidates.filter(c => c.status === 'Documentation').length, aging: '2.5d avg', priority: 'bg-amber-500' },
+                        { name: 'Joined', count: candidates.filter(c => c.status === 'Joined').length, aging: '12d avg', priority: 'bg-emerald-500' },
+                        { name: 'Completed', count: candidates.filter(c => c.status === 'Completed').length, aging: 'Done', priority: 'bg-emerald-500' }
+                      ].map((col, idx) => (
+                        <button
+                          key={idx}
+                          onClick={() => {
+                            setActiveTab('Candidates Database');
+                            setCandidateSearch(col.name);
+                          }}
+                          className="p-3 bg-[#F5F7FB] hover:bg-[#1E73FF]/10 rounded-2xl border border-gray-50 flex flex-col text-left group transition-all"
+                        >
+                          <div className="flex items-center gap-1.5">
+                            <span className={`h-1.5 w-1.5 rounded-full ${col.priority}`} />
+                            <span className="text-[8px] font-bold text-gray-400 uppercase truncate block">{col.name}</span>
+                          </div>
+                          <h5 className="text-base font-extrabold text-[#0A1F5C] mt-1.5 group-hover:text-[#1E73FF] transition-colors">{col.count} Candidates</h5>
+                          <span className="text-[8px] text-gray-400 mt-0.5">{col.aging}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Leaderboards Split */}
+                  <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                    {/* Recruiters Leaderboard */}
+                    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-sm">Internal Recruiters Leaderboard</h4>
+                        <p className="text-[10px] text-gray-400">Monthly targets achievements and active pipeline metrics</p>
+                      </div>
+
+                      <div className="space-y-3">
+                        {allUsers.filter(u => u.role.includes('Recruiter')).slice(0, 4).map((rec, idx) => (
+                          <div key={rec.id} className="flex items-center justify-between p-3 border border-gray-50 rounded-2xl bg-[#F5F7FB]/30">
+                            <div className="flex items-center gap-3">
+                              <span className="text-xs font-bold text-[#0A1F5C] w-4">#{idx+1}</span>
+                              <img src={rec.photo} className="h-8 w-8 rounded-full border border-gray-100 object-cover" />
+                              <div>
+                                <h6 className="text-xs font-bold text-gray-800">{rec.name}</h6>
+                                <p className="text-[9px] text-gray-400">Placements: {rec.metrics?.placements || 0} • Calls: {rec.metrics?.callsMade || 0}</p>
+                              </div>
+                            </div>
+                            
+                            <div className="text-right space-y-1">
+                              <span className="text-[10px] font-bold text-[#0A1F5C]">₹{((rec.metrics?.placements || 0) * 15000).toLocaleString('en-IN')} Generated</span>
+                              <div className="w-24 bg-gray-100 h-1.5 rounded-full overflow-hidden">
+                                <div 
+                                  className="bg-[#1E73FF] h-full" 
+                                  style={{ width: `${Math.min(((rec.metrics?.placements || 0) / (rec.targets?.hires || 1)) * 100, 100)}%` }}
+                                />
+                              </div>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Sourcing Partners Leaderboard */}
+                    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-sm">Sourcing Partners Leaderboard</h4>
+                        <p className="text-[10px] text-gray-400">Gamified ranking tiers and referral earnings</p>
+                      </div>
+
+                      <div className="space-y-3">
+                        {allUsers.filter(u => u.role === 'Freelancer').slice(0, 4).map((partner, idx) => (
+                          <div key={partner.id} className="flex items-center justify-between p-3 border border-gray-50 rounded-2xl bg-[#F5F7FB]/30">
+                            <div className="flex items-center gap-3">
+                              <span className="text-xs font-bold text-[#0A1F5C] w-4">#{idx+1}</span>
+                              <img src={partner.photo} className="h-8 w-8 rounded-full border border-gray-100 object-cover" />
+                              <div>
+                                <h6 className="text-xs font-bold text-gray-800">{partner.name}</h6>
+                                <span className="px-1.5 py-0.5 bg-[#1E73FF]/10 text-[#1E73FF] text-[8px] font-bold rounded-lg block w-max mt-0.5">
+                                  {partner.gamification?.tier}
+                                </span>
+                              </div>
+                            </div>
+                            
+                            <div className="text-right">
+                              <p className="text-xs font-bold text-emerald-600">₹{(partner.metrics?.lifetimeEarnings || 0).toLocaleString('en-IN')}</p>
+                              <span className="text-[8px] font-bold text-gray-400 block">{partner.metrics?.submissionsMade || 0} Submissions</span>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Client Overview CRM Table */}
+                  <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                    <div>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-sm">Client Account overview CRM</h4>
+                      <p className="text-[10px] text-gray-400">Monthly invoice balances, placement credits, and action links</p>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-left text-[11px] text-gray-500">
+                        <thead className="bg-[#F5F7FB] text-[9px] text-[#0A1F5C] uppercase tracking-wider border-b border-gray-100">
+                          <tr>
+                            <th className="px-4 py-3">Company</th>
+                            <th className="px-4 py-3">Openings</th>
+                            <th className="px-4 py-3">Pending Invoice</th>
+                            <th className="px-4 py-3">Replacement policy</th>
+                            <th className="px-4 py-3">Credit Limit</th>
+                            <th className="px-4 py-3">Outstanding Amount</th>
+                            <th className="px-4 py-3">Agreement Status</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {clients.map(clientItem => (
+                            <tr key={clientItem.id} className="border-b border-gray-50 hover:bg-gray-50/50">
+                              <td className="px-4 py-3 whitespace-nowrap">
+                                <button 
+                                  onClick={() => {
+                                    setAdminSubTab('Client Base');
+                                    setSelectedClient(clientItem);
+                                  }}
+                                  className="font-bold text-[#0A1F5C] hover:text-[#1E73FF] text-left block"
+                                >
+                                  {clientItem.name}
+                                </button>
+                                <span className="text-[9px] text-gray-400 block">{clientItem.id}</span>
+                              </td>
+                              <td className="px-4 py-3 font-semibold text-gray-700">{clientItem.openingsCount} Jobs</td>
+                              <td className="px-4 py-3 font-bold text-[#0A1F5C]">₹{clientItem.invoiceBalance.toLocaleString('en-IN')}</td>
+                              <td className="px-4 py-3 font-semibold text-gray-600">90 Days (Standard)</td>
+                              <td className="px-4 py-3 text-gray-500">₹5,00,000</td>
+                              <td className="px-4 py-3 font-bold text-[#1E73FF]">₹{clientItem.invoiceBalance.toLocaleString('en-IN')}</td>
+                              <td className="px-4 py-3">
+                                <span className="px-2 py-0.5 bg-emerald-50 text-emerald-600 font-bold rounded-lg text-[9px]">
+                                  Active
+                                </span>
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* Financial Snapshot & Live Activity Logs */}
+                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                    {/* Financial Snapshot */}
+                    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                      <div className="border-b border-gray-50 pb-3">
+                        <h4 className="font-extrabold text-[#0A1F5C] text-sm">Financial Snapshot & Tax Splits</h4>
+                        <p className="text-[10px] text-gray-400">Total GST collections and withholding tax allocations</p>
+                      </div>
+
+                      <div className="space-y-3">
+                        {[
+                          { label: 'Today\'s Revenue', value: '₹35,000', change: '+8% vs yesterday', color: 'text-[#0A1F5C]' },
+                          { label: 'Monthly Revenue Accrued', value: '₹3,85,000', change: 'On track for Q3 targets', color: 'text-[#0A1F5C]' },
+                          { label: 'Pending Recruiter Wages', value: '₹42,000', change: '4 payouts to release', color: 'text-amber-500' },
+                          { label: 'Pending Freelancer Commissions', value: '₹31,500', change: '5 payouts to release', color: 'text-amber-500' },
+                          { label: 'GST Collected (18% rules)', value: '₹54,200', change: 'Auto tax splits', color: 'text-gray-700' },
+                          { label: 'TDS Withholding (10% rules)', value: '₹18,500', change: 'Awaiting forms', color: 'text-gray-700' }
+                        ].map((fin, idx) => (
+                          <div key={idx} className="flex justify-between items-center p-2.5 border border-gray-50 bg-[#F5F7FB]/50 rounded-xl">
+                            <div>
+                              <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">{fin.label}</span>
+                              <p className="text-[10px] text-gray-400">{fin.change}</p>
+                            </div>
+                            <span className={`text-xs font-extrabold ${fin.color}`}>{fin.value}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* Live Activity Feed */}
+                    <div className="lg:col-span-2 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                      <div className="border-b border-gray-50 pb-3 flex justify-between items-center">
+                        <div>
+                          <h4 className="font-extrabold text-[#0A1F5C] text-sm">Live System Audit Feed</h4>
+                          <p className="text-[10px] text-gray-400">Chronological history of operations and updates</p>
+                        </div>
+                        <RefreshCw className="h-4 w-4 text-gray-400 cursor-pointer animate-spin" onClick={fetchSystemData} />
+                      </div>
+
+                      <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                        {auditLogs.map((log) => (
+                          <div key={log.id} className="p-3 border border-gray-50 rounded-2xl flex justify-between items-start text-[10px]">
+                            <div className="space-y-1">
+                              <span className="px-1.5 py-0.5 bg-gray-100 text-gray-600 font-bold rounded-md uppercase text-[8px]">
+                                {log.action}
+                              </span>
+                              <p className="font-bold text-gray-800">{log.details}</p>
+                              <p className="text-gray-400">Triggered by: {log.userName} ({log.userRole}) • {log.ip}</p>
+                            </div>
+                            <span className="text-gray-400 whitespace-nowrap">{new Date(log.timestamp).toLocaleTimeString()}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
                 </div>
-              </div>
+              )}
+
+              {/* ==================== SUB-TAB 2: STAFF DIRECTORY ==================== */}
+              {adminSubTab === 'Staff Directory' && (
+                <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
+                  <div className="flex justify-between items-center border-b border-gray-50 pb-4">
+                    <div>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-lg">Employee Directory & Target Provisioning</h4>
+                      <p className="text-xs text-gray-400">Add, edit, suspend, or update targets and salary details of recruitment staff</p>
+                    </div>
+                    <button 
+                      onClick={() => setShowAddStaffModal(true)}
+                      className="flex items-center gap-2 px-3 py-1.5 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white text-xs font-bold rounded-xl transition-colors"
+                    >
+                      <Plus className="h-4 w-4" /> Add Staff Member
+                    </button>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs text-left text-gray-500">
+                      <thead className="text-[10px] text-[#0A1F5C] uppercase tracking-wider bg-[#F5F7FB] border-b border-gray-100">
+                        <tr>
+                          <th className="px-4 py-3">Name</th>
+                          <th className="px-4 py-3">Role Preset</th>
+                          <th className="px-4 py-3">Department</th>
+                          <th className="px-4 py-3">Office Location</th>
+                          <th className="px-4 py-3">Base Salary</th>
+                          <th className="px-4 py-3 text-center">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {allUsers.filter(u => u.role !== 'Freelancer').map(userItem => (
+                          <tr key={userItem.id} className="border-b border-gray-50 hover:bg-gray-50/50">
+                            <td className="px-4 py-3 whitespace-nowrap flex items-center gap-3">
+                              <img src={userItem.photo} className="h-8 w-8 rounded-full object-cover border border-gray-100" />
+                              <div>
+                                <span className="font-bold text-gray-900 block">{userItem.name}</span>
+                                <span className="text-[9px] text-gray-400 block">{userItem.id} • {userItem.email}</span>
+                              </div>
+                            </td>
+                            <td className="px-4 py-3 font-semibold text-[#0A1F5C]">{userItem.role}</td>
+                            <td className="px-4 py-3 text-gray-500">{userItem.department}</td>
+                            <td className="px-4 py-3 text-gray-500">Bengaluru Corporate</td>
+                            <td className="px-4 py-3 font-bold text-gray-700">₹6,80,000</td>
+                            <td className="px-4 py-3 text-center">
+                              <button 
+                                onClick={() => setSelectedStaff(userItem)}
+                                className="px-2.5 py-1 bg-[#F5F7FB] hover:bg-[#1E73FF]/10 text-[#0A1F5C] hover:text-[#1E73FF] font-bold rounded-lg transition-colors"
+                              >
+                                Edit Profile
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* ==================== SUB-TAB 3: RECRUITMENT PARTNERS ==================== */}
+              {adminSubTab === 'Recruitment Partners' && (
+                <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
+                  <div className="flex justify-between items-center border-b border-gray-50 pb-4">
+                    <div>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-lg">Freelance Sourcing Partner Network (CRM)</h4>
+                      <p className="text-xs text-gray-400">KYC documentation verifications, commission percentages, and referral linking</p>
+                    </div>
+                    <button 
+                      onClick={() => setShowAddPartnerModal(true)}
+                      className="flex items-center gap-2 px-3 py-1.5 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white text-xs font-bold rounded-xl transition-colors"
+                    >
+                      <Plus className="h-4 w-4" /> Add Partner
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    {allUsers.filter(u => u.role === 'Freelancer').map(partner => (
+                      <div key={partner.id} className="p-5 border border-gray-100 rounded-3xl bg-white shadow-sm space-y-4 hover:border-gray-300 transition-all flex flex-col justify-between">
+                        <div className="flex justify-between items-start">
+                          <div className="flex items-center gap-3">
+                            <img src={partner.photo} className="h-10 w-10 rounded-full border border-gray-100 object-cover" />
+                            <div>
+                              <h5 className="font-extrabold text-[#0A1F5C] text-sm">{partner.name}</h5>
+                              <span className="text-[10px] text-gray-400 font-mono block">{partner.id}</span>
+                            </div>
+                          </div>
+                          <span className={`px-2 py-0.5 text-[9px] font-bold rounded-lg ${
+                            partner.agreementStatus === 'Accepted' 
+                              ? 'bg-emerald-50 text-emerald-600' 
+                              : 'bg-amber-50 text-amber-600'
+                          }`}>
+                            {partner.agreementStatus}
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-2 gap-2 text-[10px] border-y border-gray-50 py-3 my-2 text-gray-600">
+                          <div>
+                            <span className="text-gray-400 uppercase font-bold text-[8px] block">Gamification Tier</span>
+                            <span className="font-semibold text-gray-800">{partner.gamification?.tier}</span>
+                          </div>
+                          <div>
+                            <span className="text-gray-400 uppercase font-bold text-[8px] block">Points</span>
+                            <span className="font-semibold text-gray-800">{partner.gamification?.points} pts</span>
+                          </div>
+                          <div>
+                            <span className="text-gray-400 uppercase font-bold text-[8px] block">TDS Code</span>
+                            <span className="font-semibold text-gray-800">10% Individual</span>
+                          </div>
+                          <div>
+                            <span className="text-gray-400 uppercase font-bold text-[8px] block">KYC Status</span>
+                            <span className="font-bold text-emerald-600">Verified</span>
+                          </div>
+                        </div>
+
+                        <div className="flex items-center justify-between">
+                          <div>
+                            <span className="text-[9px] text-gray-400 block font-bold">LIFETIME EARNINGS</span>
+                            <p className="text-sm font-extrabold text-emerald-600">₹{(partner.metrics?.lifetimeEarnings || 0).toLocaleString('en-IN')}</p>
+                          </div>
+                          <button 
+                            onClick={() => setSelectedPartner(partner)}
+                            className="px-3 py-1.5 bg-[#F5F7FB] hover:bg-[#0A1F5C] hover:text-white text-[#0A1F5C] text-[10px] font-bold rounded-xl transition-all"
+                          >
+                            Open partner Profile
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* ==================== SUB-TAB 4: CLIENT BASE ==================== */}
+              {adminSubTab === 'Client Base' && (
+                <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
+                  <div className="flex justify-between items-center border-b border-gray-50 pb-4">
+                    <div>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-lg">Client Companies & Configurable Replacement Engines</h4>
+                      <p className="text-xs text-gray-400">Configure replacement windows (90/60/30/15 days), refund rates, and simulate exits</p>
+                    </div>
+                    <button 
+                      onClick={() => setShowAddClient(true)}
+                      className="flex items-center gap-2 px-3 py-1.5 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white text-xs font-bold rounded-xl transition-colors"
+                    >
+                      <Plus className="h-4 w-4" /> Add client Company
+                    </button>
+                  </div>
+
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {clients.map(clientItem => (
+                      <div key={clientItem.id} className="p-5 border border-gray-100 rounded-3xl bg-white shadow-sm space-y-4">
+                        <div className="flex justify-between items-start border-b border-gray-50 pb-3">
+                          <div>
+                            <h5 className="font-extrabold text-[#0A1F5C] text-sm">{clientItem.name}</h5>
+                            <span className="text-[10px] text-gray-400 block">ID: {clientItem.id} • HR: {clientItem.contactPerson}</span>
+                          </div>
+                          <span className="px-2.5 py-1 bg-[#1E73FF]/5 text-[#1E73FF] text-xs font-extrabold rounded-xl">
+                            90-Day Policy
+                          </span>
+                        </div>
+
+                        <div className="grid grid-cols-3 gap-2 text-[10px] text-gray-600">
+                          <div>
+                            <span className="text-gray-400 uppercase font-bold text-[8px] block">Credit Limit</span>
+                            <span className="font-semibold text-gray-800">₹5,00,000</span>
+                          </div>
+                          <div>
+                            <span className="text-gray-400 uppercase font-bold text-[8px] block">Outstanding</span>
+                            <span className="font-bold text-[#0A1F5C]">₹{clientItem.invoiceBalance.toLocaleString('en-IN')}</span>
+                          </div>
+                          <div>
+                            <span className="text-gray-400 uppercase font-bold text-[8px] block">Industries</span>
+                            <span className="font-semibold text-gray-800">Software, Healthcare</span>
+                          </div>
+                        </div>
+
+                        {/* Interactive exit simulator trigger */}
+                        <div className="bg-[#F5F7FB] p-3 rounded-2xl space-y-2">
+                          <span className="text-[9px] font-bold text-gray-400 uppercase block tracking-wider">Candidate exit Simulation Node</span>
+                          <div className="flex justify-between items-center text-xs">
+                            <div>
+                              <p className="font-bold text-gray-800">Megha Nair</p>
+                              <span className="text-[9px] text-gray-400">Placed: 2026-03-12 • Policy: Active</span>
+                            </div>
+                            <button
+                              onClick={() => handleSimulateExit('Megha Nair', clientItem.name, 'LOJ-CAND-2026-89413', 'Neha Gupta')}
+                              className="px-2.5 py-1 bg-[#0A1F5C] hover:bg-rose-600 text-white text-[10px] font-bold rounded-lg transition-colors"
+                            >
+                              Simulate Exit
+                            </button>
+                          </div>
+                        </div>
+
+                        <div className="flex justify-end gap-2 pt-2">
+                          <button
+                            onClick={() => setSelectedClient(clientItem)}
+                            className="px-3 py-1 bg-gray-50 hover:bg-gray-100 text-gray-700 text-xs font-bold rounded-lg"
+                          >
+                            Settings & Policy
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* ==================== SUB-TAB 5: JOB INVENTORY ==================== */}
+              {adminSubTab === 'Job Inventory' && (
+                <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
+                  <div className="flex justify-between items-center border-b border-gray-50 pb-4">
+                    <div>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-lg">Job Brief Inventory & Smart Visibility Rules</h4>
+                      <p className="text-xs text-gray-400">Create new jobs and restrict visibility to specific cities, branches, or freelancer groups</p>
+                    </div>
+                    <button 
+                      onClick={() => setShowAddJob(true)}
+                      className="flex items-center gap-2 px-3 py-1.5 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white text-xs font-bold rounded-xl transition-colors"
+                    >
+                      <Plus className="h-4 w-4" /> Add job Brief
+                    </button>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs text-left text-gray-500">
+                      <thead className="text-[10px] text-[#0A1F5C] uppercase tracking-wider bg-[#F5F7FB] border-b border-gray-100">
+                        <tr>
+                          <th className="px-4 py-3">Position</th>
+                          <th className="px-4 py-3">Client</th>
+                          <th className="px-4 py-3">Experience</th>
+                          <th className="px-4 py-3">Salary Bracket</th>
+                          <th className="px-4 py-3">Visibility Rules</th>
+                          <th className="px-4 py-3 text-center">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {jobOrders.map(job => (
+                          <tr key={job.id} className="border-b border-gray-50 hover:bg-gray-50/50">
+                            <td className="px-4 py-3 whitespace-nowrap">
+                              <span className="font-bold text-gray-900 block">{job.position}</span>
+                              <span className="text-[9px] text-gray-400 block">{job.id} • {job.department}</span>
+                            </td>
+                            <td className="px-4 py-3 font-semibold text-gray-700">{job.clientName}</td>
+                            <td className="px-4 py-3 text-gray-500">{job.experienceRequired}</td>
+                            <td className="px-4 py-3 font-semibold text-gray-800">{job.salaryBracket}</td>
+                            <td className="px-4 py-3">
+                              <span className="px-2 py-0.5 bg-[#1E73FF]/10 text-[#1E73FF] font-bold rounded-lg text-[9px]">
+                                {job.location === 'Remote' ? 'Visible to Network' : 'Restrict to ' + job.location}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3 text-center">
+                              <button 
+                                onClick={() => setSelectedJob(job)}
+                                className="px-2.5 py-1 bg-gray-50 hover:bg-gray-100 text-gray-700 font-bold rounded-lg"
+                              >
+                                Edit rules
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* ==================== SUB-TAB 6: PAYMENTS & BILLING ==================== */}
+              {adminSubTab === 'Payments & Billing' && (
+                <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
+                  <div className="flex justify-between items-center border-b border-gray-50 pb-4">
+                    <div>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-lg">Commissions ledger & Billing Invoices</h4>
+                      <p className="text-xs text-gray-400">Track approved payouts, GST (18%) additions, and assign banking UTR reference numbers</p>
+                    </div>
+                    <button 
+                      onClick={() => setShowAddPayoutModal(true)}
+                      className="flex items-center gap-2 px-3 py-1.5 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white text-xs font-bold rounded-xl transition-colors"
+                    >
+                      <Plus className="h-4 w-4" /> Add Payout Item
+                    </button>
+                  </div>
+
+                  <div className="overflow-x-auto">
+                    <table className="w-full text-xs text-left text-gray-500">
+                      <thead className="text-[10px] text-[#0A1F5C] uppercase tracking-wider bg-[#F5F7FB] border-b border-gray-100">
+                        <tr>
+                          <th className="px-4 py-3">Transaction</th>
+                          <th className="px-4 py-3">Partner Sourcing</th>
+                          <th className="px-4 py-3">Base Commission</th>
+                          <th className="px-4 py-3">TDS (10%)</th>
+                          <th className="px-4 py-3">Net Payout</th>
+                          <th className="px-4 py-3">UTR Reference</th>
+                          <th className="px-4 py-3">Status</th>
+                          <th className="px-4 py-3 text-center">Actions</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {payouts.map(payout => (
+                          <tr key={payout.id} className="border-b border-gray-50 hover:bg-gray-50/50">
+                            <td className="px-4 py-3 whitespace-nowrap">
+                              <span className="font-bold text-gray-900 block">{payout.id}</span>
+                              <span className="text-[9px] text-gray-400 block">Candidate: {payout.candidateName}</span>
+                            </td>
+                            <td className="px-4 py-3 font-semibold text-gray-700">{payout.recruiterName}</td>
+                            <td className="px-4 py-3 text-gray-500">₹{payout.amount.toLocaleString('en-IN')}</td>
+                            <td className="px-4 py-3 text-rose-500">-₹{payout.tds.toLocaleString('en-IN')}</td>
+                            <td className="px-4 py-3 font-bold text-emerald-600">₹{payout.netPayout.toLocaleString('en-IN')}</td>
+                            <td className="px-4 py-3 font-mono text-gray-500">{payout.utr || 'Not released'}</td>
+                            <td className="px-4 py-3">
+                              <span className={`px-2 py-0.5 text-[9px] font-bold rounded-lg ${
+                                payout.status === 'Paid' 
+                                  ? 'bg-emerald-50 text-emerald-600' 
+                                  : 'bg-amber-50 text-amber-600'
+                              }`}>
+                                {payout.status}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3 text-center">
+                              <button 
+                                onClick={() => setSelectedPayout(payout)}
+                                className="px-2.5 py-1 bg-[#F5F7FB] hover:bg-[#0A1F5C] hover:text-white text-[#0A1F5C] font-bold rounded-lg"
+                              >
+                                Manage
+                              </button>
+                            </td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              )}
+
+              {/* ==================== SUB-TAB 7: CONTROL CENTER ==================== */}
+              {adminSubTab === 'Control Center' && (
+                <div className="space-y-6">
+                  {/* Dynamic Permissions Grid */}
+                  <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-6">
+                    <div>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-lg">Staff Permissions Configuration Matrix</h4>
+                      <p className="text-xs text-gray-400 font-medium">Click checkmarks to configure live feature authorizations per user preset role</p>
+                    </div>
+
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-xs text-left text-gray-500">
+                        <thead className="text-[10px] text-gray-400 uppercase tracking-wider bg-[#F5F7FB] border-b border-gray-100">
+                          <tr>
+                            <th className="px-4 py-3">Employee Name</th>
+                            <th className="px-4 py-3">Department</th>
+                            <th className="px-4 py-3">Role Preset</th>
+                            <th className="px-4 py-3 text-center">viewCandidate</th>
+                            <th className="px-4 py-3 text-center">deleteCandidate</th>
+                            <th className="px-4 py-3 text-center">exportData</th>
+                            <th className="px-4 py-3 text-center">viewRevenue</th>
+                            <th className="px-4 py-3 text-center">approvePayment</th>
+                          </tr>
+                        </thead>
+                        <tbody>
+                          {allUsers.filter(u => u.role !== 'Freelancer').map(userItem => (
+                            <tr key={userItem.id} className="border-b border-gray-50 hover:bg-gray-50/50">
+                              <td className="px-4 py-3 whitespace-nowrap font-bold text-gray-900">
+                                {userItem.name}
+                              </td>
+                              <td className="px-4 py-3 text-gray-500">
+                                {userItem.department}
+                              </td>
+                              <td className="px-4 py-3 font-semibold text-[#0A1F5C]">
+                                {userItem.role}
+                              </td>
+                              
+                              <td className="px-4 py-3 text-center">
+                                <input 
+                                  type="checkbox"
+                                  checked={!!userItem.permissions?.canViewCandidates}
+                                  onChange={() => handleTogglePermission(userItem.id, 'canViewCandidates')}
+                                  className="rounded text-[#1E73FF] cursor-pointer"
+                                />
+                              </td>
+                              <td className="px-4 py-3 text-center">
+                                <input 
+                                  type="checkbox"
+                                  checked={!!userItem.permissions?.canDeleteCandidate}
+                                  onChange={() => handleTogglePermission(userItem.id, 'canDeleteCandidate')}
+                                  className="rounded text-[#1E73FF] cursor-pointer"
+                                />
+                              </td>
+                              <td className="px-4 py-3 text-center">
+                                <input 
+                                  type="checkbox"
+                                  checked={!!userItem.permissions?.canExportDatabase}
+                                  onChange={() => handleTogglePermission(userItem.id, 'canExportDatabase')}
+                                  className="rounded text-[#1E73FF] cursor-pointer"
+                                />
+                              </td>
+                              <td className="px-4 py-3 text-center">
+                                <input 
+                                  type="checkbox"
+                                  checked={!!userItem.permissions?.canViewRevenue}
+                                  onChange={() => handleTogglePermission(userItem.id, 'canViewRevenue')}
+                                  className="rounded text-[#1E73FF] cursor-pointer"
+                                />
+                              </td>
+                              <td className="px-4 py-3 text-center">
+                                <input 
+                                  type="checkbox"
+                                  checked={!!userItem.permissions?.canViewPayments}
+                                  onChange={() => handleTogglePermission(userItem.id, 'canViewPayments')}
+                                  className="rounded text-[#1E73FF] cursor-pointer"
+                                />
+                              </td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  {/* Messaging Templates configurations */}
+                  <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                    <div>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-sm">System Message Notification Templates</h4>
+                      <p className="text-[10px] text-gray-400">Configure default templates for candidates and client emails</p>
+                    </div>
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                      <div className="space-y-1.5">
+                        <label className="text-[10px] font-bold text-gray-400 block uppercase">Candidate Interview Invite (WhatsApp)</label>
+                        <textarea 
+                          rows={3} 
+                          className="w-full text-xs p-3 border border-gray-100 rounded-2xl bg-gray-50 font-mono text-gray-700"
+                          defaultValue="Hello {{candidateName}}, your interview with {{clientName}} is scheduled for {{interviewTime}}. Please join using: {{joinLink}}"
+                        />
+                      </div>
+                      <div className="space-y-1.5">
+                        <label className="text-[10px] font-bold text-gray-400 block uppercase">Client Agreement Renewal (Email)</label>
+                        <textarea 
+                          rows={3} 
+                          className="w-full text-xs p-3 border border-gray-100 rounded-2xl bg-gray-50 font-mono text-gray-700"
+                          defaultValue="Dear {{clientName}} team, your placement contract agreement for Q3/2026 is due for renewal on {{expiryDate}}. Kindly approve the attached MSA terms."
+                        />
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* ========================================================
+                  DRAWERS & DETAILS MODALS (For dynamic edits)
+                  ======================================================== */}
+              
+              {/* Drawer: Staff Editing */}
+              {selectedStaff && (
+                <div className="fixed inset-0 z-50 bg-[#0A1F5C]/40 backdrop-blur-sm flex justify-end">
+                  <div className="w-full max-w-md bg-white h-full p-6 shadow-2xl overflow-y-auto space-y-6">
+                    <div className="flex justify-between items-center border-b border-gray-50 pb-3">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-base">Edit Staff Member profile</h4>
+                        <span className="text-[10px] text-gray-400 font-mono">{selectedStaff.id}</span>
+                      </div>
+                      <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedStaff(null)}>×</button>
+                    </div>
+
+                    <div className="space-y-4 text-xs">
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Employee Name</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedStaff.name} onChange={e => selectedStaff.name = e.target.value} />
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Role preset</label>
+                        <select className="w-full p-2.5 border rounded-xl" defaultValue={selectedStaff.role} onChange={e => selectedStaff.role = e.target.value}>
+                          <option value="Super Admin">Super Admin</option>
+                          <option value="Admin">Admin</option>
+                          <option value="Team Leader">Team Leader</option>
+                          <option value="Recruiter (Internal Staff)">Recruiter (Internal Staff)</option>
+                          <option value="HR Executive">HR Executive</option>
+                          <option value="Finance">Finance</option>
+                        </select>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Department</label>
+                          <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedStaff.department} onChange={e => selectedStaff.department = e.target.value} />
+                        </div>
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Targets (Placements)</label>
+                          <input type="number" className="w-full p-2.5 border rounded-xl" defaultValue={selectedStaff.targets?.hires || 10} />
+                        </div>
+                      </div>
+
+                      {/* Mock Document Vault list */}
+                      <div className="border border-gray-100 p-3 bg-gray-50 rounded-2xl space-y-2">
+                        <span className="text-[9px] font-bold text-gray-400 block uppercase tracking-wider">Employee Document Vault</span>
+                        <div className="space-y-1 text-[10px] text-gray-600">
+                          <p className="flex justify-between py-1 border-b border-gray-100">
+                            <span>📄 PAN Card.pdf</span>
+                            <span className="text-[#1E73FF] font-bold cursor-pointer hover:underline">View File</span>
+                          </p>
+                          <p className="flex justify-between py-1 border-b border-gray-100">
+                            <span>📄 Aadhaar Card.pdf</span>
+                            <span className="text-[#1E73FF] font-bold cursor-pointer hover:underline">View File</span>
+                          </p>
+                          <p className="flex justify-between py-1 border-b border-gray-100">
+                            <span>📄 Signed Offer Letter.pdf</span>
+                            <span className="text-gray-400 font-bold">Not Uploaded</span>
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-end gap-2 pt-4">
+                        <button className="px-4 py-2 border rounded-xl font-bold" onClick={() => setSelectedStaff(null)}>Cancel</button>
+                        <button 
+                          className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                          onClick={() => {
+                            handleSaveStaff(selectedStaff.id, selectedStaff);
+                            setSelectedStaff(null);
+                          }}
+                        >
+                          Save Changes
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Drawer: Sourcing Partner CRM */}
+              {selectedPartner && (
+                <div className="fixed inset-0 z-50 bg-[#0A1F5C]/40 backdrop-blur-sm flex justify-end">
+                  <div className="w-full max-w-md bg-white h-full p-6 shadow-2xl overflow-y-auto space-y-6">
+                    <div className="flex justify-between items-center border-b border-gray-50 pb-3">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-base">Edit Partner Profile (CRM)</h4>
+                        <span className="text-[10px] text-gray-400 font-mono">{selectedPartner.id}</span>
+                      </div>
+                      <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedPartner(null)}>×</button>
+                    </div>
+
+                    <div className="space-y-4 text-xs">
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Partner Name</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.name} onChange={e => selectedPartner.name = e.target.value} />
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">DOB</label>
+                          <input type="date" className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.profileVault?.dob || '1990-05-15'} />
+                        </div>
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Gender</label>
+                          <select className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.profileVault?.gender || 'Male'}>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">UPI ID (Payout details)</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.bankDetails?.upiId} />
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Commission Preset Rules</label>
+                        <select className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.bankDetails?.tdsConfig}>
+                          <option value="10% Individual Sourcing">10% Individual Sourcing</option>
+                          <option value="2% GST Registered Sourcing">2% GST Registered Sourcing</option>
+                          <option value="Fixed Referral Partner">Fixed Referral Partner</option>
+                        </select>
+                      </div>
+
+                      {/* KYC Approvals checklist */}
+                      <div className="border border-gray-100 p-4 bg-gray-50 rounded-2xl space-y-2">
+                        <span className="text-[9px] font-bold text-gray-400 block uppercase tracking-wider">KYC Documentations Approvals</span>
+                        <div className="space-y-2 text-[10px] text-gray-700">
+                          <div className="flex justify-between items-center">
+                            <span>Aadhaar: {selectedPartner.verificationVault?.aadhaar}</span>
+                            <span className="text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-lg">Verified</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span>PAN card: {selectedPartner.verificationVault?.pan}</span>
+                            <span className="text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-lg">Verified</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-end gap-2 pt-4">
+                        <button className="px-4 py-2 border rounded-xl font-bold" onClick={() => setSelectedPartner(null)}>Cancel</button>
+                        <button 
+                          className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                          onClick={() => {
+                            handleSavePartner(selectedPartner.id, selectedPartner);
+                            setSelectedPartner(null);
+                          }}
+                        >
+                          Save Profile
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Drawer: Client CRM & Replacement Policies */}
+              {selectedClient && (
+                <div className="fixed inset-0 z-50 bg-[#0A1F5C]/40 backdrop-blur-sm flex justify-end">
+                  <div className="w-full max-w-md bg-white h-full p-6 shadow-2xl overflow-y-auto space-y-6">
+                    <div className="flex justify-between items-center border-b border-gray-50 pb-3">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-base">Client CRM & Replacement Policy</h4>
+                        <span className="text-[10px] text-gray-400 font-mono">{selectedClient.id}</span>
+                      </div>
+                      <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedClient(null)}>×</button>
+                    </div>
+
+                    <div className="space-y-4 text-xs">
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Company Name</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedClient.name} onChange={e => selectedClient.name = e.target.value} />
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Replacement Policy Presets</label>
+                        <select className="w-full p-2.5 border rounded-xl" defaultValue="90 Days">
+                          <option value="90 Days">90 Days Placement protection</option>
+                          <option value="60 Days">60 Days Placement protection</option>
+                          <option value="30 Days">30 Days Placement protection</option>
+                          <option value="No Replacement">No Replacement Case</option>
+                        </select>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Credit Limit</label>
+                          <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue="₹5,00,000" />
+                        </div>
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Outstanding balance</label>
+                          <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={`₹${selectedClient.invoiceBalance}`} />
+                        </div>
+                      </div>
+
+                      {/* Configurable replacement fields */}
+                      <div className="border border-gray-100 p-4 bg-gray-50 rounded-2xl space-y-3">
+                        <span className="text-[9px] font-bold text-gray-400 block uppercase tracking-wider">Replacement Policy Rules Configuration</span>
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center text-[10px]">
+                            <span>Refund Rate (%):</span>
+                            <input type="number" className="w-16 p-1 border rounded bg-white" defaultValue={100} />
+                          </div>
+                          <div className="flex justify-between items-center text-[10px]">
+                            <span>Free replacement Allowed:</span>
+                            <input type="number" className="w-16 p-1 border rounded bg-white" defaultValue={1} />
+                          </div>
+                          <div className="flex justify-between items-center text-[10px]">
+                            <span>Resignation rule exception:</span>
+                            <select className="p-1 border rounded bg-white text-[9px]">
+                              <option value="Voluntary Exit">Voluntary Exit Only</option>
+                              <option value="Any Exit">Any exit case</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-end gap-2 pt-4">
+                        <button className="px-4 py-2 border rounded-xl font-bold" onClick={() => setSelectedClient(null)}>Cancel</button>
+                        <button 
+                          className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                          onClick={() => {
+                            handleSaveClient(selectedClient.id, selectedClient);
+                            setSelectedClient(null);
+                          }}
+                        >
+                          Save Policy
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Drawer: Job details & Visibility */}
+              {selectedJob && (
+                <div className="fixed inset-0 z-50 bg-[#0A1F5C]/40 backdrop-blur-sm flex justify-end">
+                  <div className="w-full max-w-md bg-white h-full p-6 shadow-2xl overflow-y-auto space-y-6">
+                    <div className="flex justify-between items-center border-b border-gray-50 pb-3">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-base">Job Settings & Visibility distribution</h4>
+                        <span className="text-[10px] text-gray-400 font-mono">{selectedJob.id}</span>
+                      </div>
+                      <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedJob(null)}>×</button>
+                    </div>
+
+                    <div className="space-y-4 text-xs">
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Job Position Title</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedJob.position} onChange={e => selectedJob.position = e.target.value} />
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Hiring Client</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedJob.clientName} readOnly />
+                      </div>
+
+                      {/* Smart Job visibility filters */}
+                      <div className="border border-gray-100 p-4 bg-gray-50 rounded-2xl space-y-3">
+                        <span className="text-[9px] font-bold text-gray-400 block uppercase tracking-wider">Smart Job distribution rules</span>
+                        
+                        <div className="space-y-2 text-[10px] text-gray-700">
+                          <div>
+                            <span className="block text-gray-400 font-bold mb-1">Visibility Limit preset:</span>
+                            <div className="flex flex-col gap-1.5">
+                              <label className="flex items-center gap-2">
+                                <input type="radio" name="jobVis" defaultChecked={selectedJob.location === 'Remote'} />
+                                <span>Visible to Entire Freelancer Network</span>
+                              </label>
+                              <label className="flex items-center gap-2">
+                                <input type="radio" name="jobVis" defaultChecked={selectedJob.location !== 'Remote'} />
+                                <span>Restrict to Specific City ({selectedJob.location})</span>
+                              </label>
+                              <label className="flex items-center gap-2">
+                                <input type="radio" name="jobVis" />
+                                <span>Specific Recruiter team only</span>
+                              </label>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex justify-end gap-2 pt-4">
+                        <button className="px-4 py-2 border rounded-xl font-bold" onClick={() => setSelectedJob(null)}>Cancel</button>
+                        <button 
+                          className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                          onClick={() => {
+                            handleSaveJob(selectedJob.id, selectedJob);
+                            setSelectedJob(null);
+                          }}
+                        >
+                          Save visibility
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Drawer: Manage Payout Commission UTR */}
+              {selectedPayout && (
+                <div className="fixed inset-0 z-50 bg-[#0A1F5C]/40 backdrop-blur-sm flex justify-end">
+                  <div className="w-full max-w-md bg-white h-full p-6 shadow-2xl overflow-y-auto space-y-6">
+                    <div className="flex justify-between items-center border-b border-gray-50 pb-3">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-base">Release Payout & UTR tracking</h4>
+                        <span className="text-[10px] text-gray-400 font-mono">{selectedPayout.id}</span>
+                      </div>
+                      <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedPayout(null)}>×</button>
+                    </div>
+
+                    <div className="space-y-4 text-xs">
+                      <div className="grid grid-cols-2 gap-3 bg-gray-50 p-3 rounded-2xl">
+                        <div>
+                          <span className="text-[8px] font-bold text-gray-400 block uppercase">Base Amount</span>
+                          <span className="font-bold text-gray-800">₹{selectedPayout.amount.toLocaleString()}</span>
+                        </div>
+                        <div>
+                          <span className="text-[8px] font-bold text-gray-400 block uppercase">TDS Withholding</span>
+                          <span className="font-bold text-rose-500">-₹{selectedPayout.tds.toLocaleString()}</span>
+                        </div>
+                        <div className="col-span-2 pt-2 border-t border-gray-100 flex justify-between items-center">
+                          <span className="text-[9px] font-extrabold text-gray-400 uppercase">Net Sourcing payout:</span>
+                          <span className="text-sm font-extrabold text-emerald-600">₹{selectedPayout.netPayout.toLocaleString()}</span>
+                        </div>
+                      </div>
+
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Transaction UTR reference number</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl font-mono" defaultValue={selectedPayout.utr} placeholder="Enter banking UTR (e.g. UTR11223344)" onChange={e => selectedPayout.utr = e.target.value} />
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Commission status</label>
+                        <select className="w-full p-2.5 border rounded-xl" defaultValue={selectedPayout.status} onChange={e => selectedPayout.status = e.target.value}>
+                          <option value="Pending Approval">Pending Approval</option>
+                          <option value="Approved">Approved</option>
+                          <option value="Paid">Paid / Released</option>
+                          <option value="Rejected">Rejected</option>
+                        </select>
+                      </div>
+
+                      <div className="flex justify-end gap-2 pt-4">
+                        <button className="px-4 py-2 border rounded-xl font-bold" onClick={() => setSelectedPayout(null)}>Cancel</button>
+                        <button 
+                          className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                          onClick={() => {
+                            handleSavePayout(selectedPayout.id, selectedPayout);
+                            setSelectedPayout(null);
+                          }}
+                        >
+                          Save Payout
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              )}
             </motion.div>
           )}
 
