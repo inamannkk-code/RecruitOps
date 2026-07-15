@@ -1557,19 +1557,19 @@
       "recruiterName": "Rahul Kumar",
       "recruiterType": "Freelancer",
       "remarks": "Candidate screened for IT opening. Good technical skills.",
-      "createdAt": "2026-07-15T08:26:39.230Z",
-      "updatedAt": "2026-07-15T08:26:39.230Z",
+      "createdAt": "2026-07-15T08:42:34.686Z",
+      "updatedAt": "2026-07-15T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-07-15T08:26:39.230Z",
+          "timestamp": "2026-07-15T08:42:34.686Z",
           "user": "Rahul Kumar"
         },
         {
           "from": "Submitted",
           "to": "Sent To Client",
-          "timestamp": "2026-07-15T08:26:39.230Z",
+          "timestamp": "2026-07-15T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1597,19 +1597,19 @@
       "recruiterName": "Neha Gupta",
       "recruiterType": "Staff",
       "remarks": "Candidate screened for IT opening. Good technical skills.",
-      "createdAt": "2026-07-10T08:26:39.230Z",
-      "updatedAt": "2026-07-13T08:26:39.230Z",
+      "createdAt": "2026-07-10T08:42:34.686Z",
+      "updatedAt": "2026-07-13T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-07-10T08:26:39.230Z",
+          "timestamp": "2026-07-10T08:42:34.686Z",
           "user": "Neha Gupta"
         },
         {
           "from": "Submitted",
           "to": "Interview Scheduled (L1, L2, HR)",
-          "timestamp": "2026-07-13T08:26:39.230Z",
+          "timestamp": "2026-07-13T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1637,19 +1637,19 @@
       "recruiterName": "Anita Desai",
       "recruiterType": "Freelancer",
       "remarks": "Candidate screened for Healthcare opening. Good technical skills.",
-      "createdAt": "2026-07-05T08:26:39.230Z",
-      "updatedAt": "2026-07-11T08:26:39.230Z",
+      "createdAt": "2026-07-05T08:42:34.686Z",
+      "updatedAt": "2026-07-11T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-07-05T08:26:39.230Z",
+          "timestamp": "2026-07-05T08:42:34.686Z",
           "user": "Anita Desai"
         },
         {
           "from": "Submitted",
           "to": "Selected",
-          "timestamp": "2026-07-11T08:26:39.230Z",
+          "timestamp": "2026-07-11T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1676,19 +1676,19 @@
       "recruiterName": "Neha Gupta",
       "recruiterType": "Staff",
       "remarks": "Candidate screened for Insurance opening. Good technical skills.",
-      "createdAt": "2026-06-30T08:26:39.230Z",
-      "updatedAt": "2026-07-09T08:26:39.230Z",
+      "createdAt": "2026-06-30T08:42:34.686Z",
+      "updatedAt": "2026-07-09T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-06-30T08:26:39.230Z",
+          "timestamp": "2026-06-30T08:42:34.686Z",
           "user": "Neha Gupta"
         },
         {
           "from": "Submitted",
           "to": "Joined",
-          "timestamp": "2026-07-09T08:26:39.230Z",
+          "timestamp": "2026-07-09T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1715,19 +1715,19 @@
       "recruiterName": "Amit Trivedi",
       "recruiterType": "Freelancer",
       "remarks": "Candidate screened for Leadership opening. Good technical skills.",
-      "createdAt": "2026-06-25T08:26:39.230Z",
-      "updatedAt": "2026-07-07T08:26:39.230Z",
+      "createdAt": "2026-06-25T08:42:34.686Z",
+      "updatedAt": "2026-07-07T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-06-25T08:26:39.230Z",
+          "timestamp": "2026-06-25T08:42:34.686Z",
           "user": "Amit Trivedi"
         },
         {
           "from": "Submitted",
           "to": "Offer Released",
-          "timestamp": "2026-07-07T08:26:39.230Z",
+          "timestamp": "2026-07-07T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1755,19 +1755,19 @@
       "recruiterName": "Kunal Shah",
       "recruiterType": "Staff",
       "remarks": "Candidate screened for Manufacturing opening. Good technical skills.",
-      "createdAt": "2026-06-20T08:26:39.230Z",
-      "updatedAt": "2026-07-05T08:26:39.230Z",
+      "createdAt": "2026-06-20T08:42:34.686Z",
+      "updatedAt": "2026-07-05T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-06-20T08:26:39.230Z",
+          "timestamp": "2026-06-20T08:42:34.686Z",
           "user": "Kunal Shah"
         },
         {
           "from": "Submitted",
           "to": "Screening Pending",
-          "timestamp": "2026-07-05T08:26:39.230Z",
+          "timestamp": "2026-07-05T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1795,19 +1795,19 @@
       "recruiterName": "Divya Teja",
       "recruiterType": "Freelancer",
       "remarks": "Candidate screened for IT opening. Good technical skills.",
-      "createdAt": "2026-06-15T08:26:39.230Z",
-      "updatedAt": "2026-07-03T08:26:39.230Z",
+      "createdAt": "2026-06-15T08:42:34.686Z",
+      "updatedAt": "2026-07-03T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-06-15T08:26:39.230Z",
+          "timestamp": "2026-06-15T08:42:34.686Z",
           "user": "Divya Teja"
         },
         {
           "from": "Submitted",
           "to": "Resume Improved",
-          "timestamp": "2026-07-03T08:26:39.230Z",
+          "timestamp": "2026-07-03T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1834,19 +1834,19 @@
       "recruiterName": "Meera Nair",
       "recruiterType": "Staff",
       "remarks": "Candidate screened for Healthcare opening. Good technical skills.",
-      "createdAt": "2026-06-10T08:26:39.230Z",
-      "updatedAt": "2026-07-01T08:26:39.230Z",
+      "createdAt": "2026-06-10T08:42:34.686Z",
+      "updatedAt": "2026-07-01T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-06-10T08:26:39.230Z",
+          "timestamp": "2026-06-10T08:42:34.686Z",
           "user": "Meera Nair"
         },
         {
           "from": "Submitted",
           "to": "Client Submission Ready",
-          "timestamp": "2026-07-01T08:26:39.230Z",
+          "timestamp": "2026-07-01T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1872,19 +1872,19 @@
       "recruiterName": "Rahul Bose",
       "recruiterType": "Staff",
       "remarks": "Candidate screened for Insurance opening. Good technical skills.",
-      "createdAt": "2026-06-05T08:26:39.230Z",
-      "updatedAt": "2026-06-29T08:26:39.230Z",
+      "createdAt": "2026-06-05T08:42:34.686Z",
+      "updatedAt": "2026-06-29T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-06-05T08:26:39.230Z",
+          "timestamp": "2026-06-05T08:42:34.686Z",
           "user": "Rahul Bose"
         },
         {
           "from": "Submitted",
           "to": "Sent To Client",
-          "timestamp": "2026-06-29T08:26:39.230Z",
+          "timestamp": "2026-06-29T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1911,19 +1911,19 @@
       "recruiterName": "Suresh Raina",
       "recruiterType": "Freelancer",
       "remarks": "Candidate screened for Sales opening. Good technical skills.",
-      "createdAt": "2026-05-31T08:26:39.230Z",
-      "updatedAt": "2026-06-27T08:26:39.230Z",
+      "createdAt": "2026-05-31T08:42:34.686Z",
+      "updatedAt": "2026-06-27T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-05-31T08:26:39.230Z",
+          "timestamp": "2026-05-31T08:42:34.686Z",
           "user": "Suresh Raina"
         },
         {
           "from": "Submitted",
           "to": "Submitted",
-          "timestamp": "2026-06-27T08:26:39.230Z",
+          "timestamp": "2026-06-27T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1950,19 +1950,19 @@
       "recruiterName": "Vikram Singh",
       "recruiterType": "Staff",
       "remarks": "Candidate screened for Leadership opening. Good technical skills.",
-      "createdAt": "2026-05-26T08:26:39.230Z",
-      "updatedAt": "2026-06-25T08:26:39.230Z",
+      "createdAt": "2026-05-26T08:42:34.686Z",
+      "updatedAt": "2026-06-25T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-05-26T08:26:39.230Z",
+          "timestamp": "2026-05-26T08:42:34.686Z",
           "user": "Vikram Singh"
         },
         {
           "from": "Submitted",
           "to": "Interview Scheduled (L1, L2, HR)",
-          "timestamp": "2026-06-25T08:26:39.230Z",
+          "timestamp": "2026-06-25T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -1990,19 +1990,19 @@
       "recruiterName": "Rohit Sharma",
       "recruiterType": "Freelancer",
       "remarks": "Candidate screened for IT opening. Good technical skills.",
-      "createdAt": "2026-05-21T08:26:39.230Z",
-      "updatedAt": "2026-06-23T08:26:39.230Z",
+      "createdAt": "2026-05-21T08:42:34.686Z",
+      "updatedAt": "2026-06-23T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-05-21T08:26:39.230Z",
+          "timestamp": "2026-05-21T08:42:34.686Z",
           "user": "Rohit Sharma"
         },
         {
           "from": "Submitted",
           "to": "Screening Complete",
-          "timestamp": "2026-06-23T08:26:39.230Z",
+          "timestamp": "2026-06-23T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -2030,19 +2030,19 @@
       "recruiterName": "Neha Gupta",
       "recruiterType": "Staff",
       "remarks": "Candidate screened for IT opening. Good technical skills.",
-      "createdAt": "2026-05-16T08:26:39.230Z",
-      "updatedAt": "2026-06-21T08:26:39.230Z",
+      "createdAt": "2026-05-16T08:42:34.686Z",
+      "updatedAt": "2026-06-21T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-05-16T08:26:39.230Z",
+          "timestamp": "2026-05-16T08:42:34.686Z",
           "user": "Neha Gupta"
         },
         {
           "from": "Submitted",
           "to": "Offer Accepted",
-          "timestamp": "2026-06-21T08:26:39.230Z",
+          "timestamp": "2026-06-21T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -2069,19 +2069,19 @@
       "recruiterName": "Virat Kohli",
       "recruiterType": "Freelancer",
       "remarks": "Candidate screened for Healthcare opening. Good technical skills.",
-      "createdAt": "2026-05-11T08:26:39.230Z",
-      "updatedAt": "2026-06-19T08:26:39.230Z",
+      "createdAt": "2026-05-11T08:42:34.686Z",
+      "updatedAt": "2026-06-19T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-05-11T08:26:39.230Z",
+          "timestamp": "2026-05-11T08:42:34.686Z",
           "user": "Virat Kohli"
         },
         {
           "from": "Submitted",
           "to": "Documentation",
-          "timestamp": "2026-06-19T08:26:39.230Z",
+          "timestamp": "2026-06-19T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
@@ -2107,25 +2107,25 @@
       "recruiterName": "Rahul Bose",
       "recruiterType": "Staff",
       "remarks": "Candidate screened for Insurance opening. Good technical skills.",
-      "createdAt": "2026-05-06T08:26:39.230Z",
-      "updatedAt": "2026-06-17T08:26:39.230Z",
+      "createdAt": "2026-05-06T08:42:34.686Z",
+      "updatedAt": "2026-06-17T08:42:34.686Z",
       "logs": [
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-05-06T08:26:39.230Z",
+          "timestamp": "2026-05-06T08:42:34.686Z",
           "user": "Rahul Bose"
         },
         {
           "from": "Submitted",
           "to": "Completed",
-          "timestamp": "2026-06-17T08:26:39.230Z",
+          "timestamp": "2026-06-17T08:42:34.686Z",
           "user": "Neha Gupta"
         }
       ]
     },
     {
-      "id": "cand-1784103999331-40",
+      "id": "cand-1784104954873-933",
       "name": "Rohan Deshmukh",
       "mobile": "+919900223344",
       "email": "rohan.desh@example.com",
@@ -2151,12 +2151,12 @@
         {
           "from": "",
           "to": "Submitted",
-          "timestamp": "2026-07-15T08:26:39.326Z",
+          "timestamp": "2026-07-15T08:42:34.870Z",
           "user": "Rahul Kumar"
         }
       ],
-      "createdAt": "2026-07-15T08:26:39.331Z",
-      "updatedAt": "2026-07-15T08:26:39.331Z"
+      "createdAt": "2026-07-15T08:42:34.873Z",
+      "updatedAt": "2026-07-15T08:42:34.873Z"
     }
   ],
   "clients": [
@@ -2177,7 +2177,7 @@
         "Milestone Q2: Pending"
       ],
       "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-CLI-2026-102",
@@ -2196,7 +2196,7 @@
         "Milestone Q2: Pending"
       ],
       "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
-      "createdAt": "2026-07-05T08:26:39.230Z"
+      "createdAt": "2026-07-05T08:42:34.686Z"
     },
     {
       "id": "LOJ-CLI-2026-103",
@@ -2215,7 +2215,7 @@
         "Milestone Q2: Pending"
       ],
       "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
-      "createdAt": "2026-06-25T08:26:39.230Z"
+      "createdAt": "2026-06-25T08:42:34.686Z"
     },
     {
       "id": "LOJ-CLI-2026-104",
@@ -2234,7 +2234,7 @@
         "Milestone Q2: Pending"
       ],
       "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
-      "createdAt": "2026-06-15T08:26:39.230Z"
+      "createdAt": "2026-06-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-CLI-2026-105",
@@ -2253,7 +2253,7 @@
         "Milestone Q2: Pending"
       ],
       "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
-      "createdAt": "2026-06-05T08:26:39.230Z"
+      "createdAt": "2026-06-05T08:42:34.686Z"
     },
     {
       "id": "LOJ-CLI-2026-106",
@@ -2272,7 +2272,7 @@
         "Milestone Q2: Pending"
       ],
       "meetingNotes": "Client agreement signed on 2026-01-10. Standard IT hiring rates: 8.33%",
-      "createdAt": "2026-05-26T08:26:39.230Z"
+      "createdAt": "2026-05-26T08:42:34.686Z"
     }
   ],
   "jobOrders": [
@@ -2501,8 +2501,8 @@
       "type": "Verify Salary",
       "assignedTo": "Neha Gupta",
       "status": "Pending",
-      "dueDate": "2026-07-16T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-16T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-TSK-2026-002",
@@ -2512,8 +2512,8 @@
       "type": "Call Candidate",
       "assignedTo": "Rohan Joshi",
       "status": "Pending",
-      "dueDate": "2026-07-17T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-17T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-TSK-2026-003",
@@ -2523,8 +2523,8 @@
       "type": "Arrange Interview",
       "assignedTo": "Neha Gupta",
       "status": "Completed",
-      "dueDate": "2026-07-14T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-14T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-TSK-2026-004",
@@ -2534,8 +2534,8 @@
       "type": "Collect Documents",
       "assignedTo": "Snehal Sawant",
       "status": "Pending",
-      "dueDate": "2026-07-18T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-18T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-TSK-2026-005",
@@ -2545,8 +2545,8 @@
       "type": "Client Reminder",
       "assignedTo": "Neha Gupta",
       "status": "Pending",
-      "dueDate": "2026-07-16T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-16T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-TSK-2026-006",
@@ -2556,8 +2556,8 @@
       "type": "Follow-up",
       "assignedTo": "Rahul Bose",
       "status": "Pending",
-      "dueDate": "2026-07-15T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-15T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-TSK-2026-007",
@@ -2567,8 +2567,8 @@
       "type": "Collect Documents",
       "assignedTo": "Neha Gupta",
       "status": "Completed",
-      "dueDate": "2026-07-15T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-15T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-TSK-2026-008",
@@ -2578,8 +2578,8 @@
       "type": "Call Candidate",
       "assignedTo": "Vikram Singh",
       "status": "Pending",
-      "dueDate": "2026-07-16T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-16T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-TSK-2026-009",
@@ -2589,8 +2589,8 @@
       "type": "Verify Salary",
       "assignedTo": "Alok Sharma",
       "status": "Completed",
-      "dueDate": "2026-07-15T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-15T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-TSK-2026-010",
@@ -2600,8 +2600,8 @@
       "type": "Follow-up",
       "assignedTo": "Priya Iyer",
       "status": "Pending",
-      "dueDate": "2026-07-20T08:26:39.230Z",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "dueDate": "2026-07-20T08:42:34.686Z",
+      "createdAt": "2026-07-15T08:42:34.686Z"
     }
   ],
   "commissionConfigs": [
@@ -2644,7 +2644,7 @@
       "status": "Approved",
       "utr": "UTR998877112",
       "invoiceUrl": "#",
-      "createdAt": "2026-07-13T08:26:39.230Z"
+      "createdAt": "2026-07-13T08:42:34.686Z"
     },
     {
       "id": "LOJ-PAY-2026-55802",
@@ -2659,7 +2659,7 @@
       "status": "Paid",
       "utr": "UTR112233445",
       "invoiceUrl": "#",
-      "createdAt": "2026-06-30T08:26:39.230Z"
+      "createdAt": "2026-06-30T08:42:34.686Z"
     },
     {
       "id": "LOJ-PAY-2026-55803",
@@ -2674,7 +2674,7 @@
       "status": "Pending Approval",
       "utr": "",
       "invoiceUrl": "",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-PAY-2026-55804",
@@ -2689,7 +2689,7 @@
       "status": "Pending Approval",
       "utr": "",
       "invoiceUrl": "",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "createdAt": "2026-07-15T08:42:34.686Z"
     },
     {
       "id": "LOJ-PAY-2026-55805",
@@ -2704,7 +2704,7 @@
       "status": "Approved",
       "utr": "",
       "invoiceUrl": "#",
-      "createdAt": "2026-07-15T08:26:39.230Z"
+      "createdAt": "2026-07-15T08:42:34.686Z"
     }
   ],
   "auditLogs": [
@@ -2715,7 +2715,7 @@
       "userRole": "Super Admin",
       "action": "SYSTEM_INITIALIZATION",
       "details": "Hydrated system demo database with 31 seed profiles and operational ledgers",
-      "timestamp": "2026-07-10T08:26:39.230Z",
+      "timestamp": "2026-07-10T08:42:34.686Z",
       "ip": "127.0.0.1",
       "userAgent": "Mozilla/5.0"
     },
@@ -2726,7 +2726,7 @@
       "userRole": "Freelancer",
       "action": "CREATE_CANDIDATE",
       "details": "Sourced candidate Amit Verma via resume AI parser ingestion",
-      "timestamp": "2026-07-11T08:26:39.230Z",
+      "timestamp": "2026-07-11T08:42:34.686Z",
       "ip": "192.168.1.1",
       "userAgent": "Chrome/120"
     },
@@ -2737,7 +2737,7 @@
       "userRole": "Recruiter (Internal Staff)",
       "action": "UPDATE_CANDIDATE",
       "details": "Transitioned Amit Verma: Submitted -> Sent To Client",
-      "timestamp": "2026-07-12T08:26:39.230Z",
+      "timestamp": "2026-07-12T08:42:34.686Z",
       "ip": "10.0.2.14",
       "userAgent": "Safari/17"
     },
@@ -2748,24 +2748,24 @@
       "userRole": "Finance",
       "action": "UPDATE_PAYOUT_STATUS",
       "details": "Approved payment tranche for candidate Amit Verma (₹4,500 net)",
-      "timestamp": "2026-07-14T08:26:39.230Z",
+      "timestamp": "2026-07-14T08:42:34.686Z",
       "ip": "192.168.20.100",
       "userAgent": "Edge/120"
     },
     {
-      "id": "audi-1784103999334-424",
+      "id": "audi-1784104954875-376",
       "userId": "LOJ-PART-2026-0001",
       "userName": "Rahul Kumar",
       "userRole": "Freelancer",
       "action": "CREATE_CANDIDATE",
       "details": "Submitted candidate Rohan Deshmukh (rohan.desh@example.com)",
-      "timestamp": "2026-07-15T08:26:39.332Z",
+      "timestamp": "2026-07-15T08:42:34.874Z",
       "ip": "::1",
       "userAgent": "Node/NextJS",
       "oldValue": null,
-      "newValue": "{\"id\":\"cand-1784103999331-40\",\"name\":\"Rohan Deshmukh\",\"mobile\":\"+919900223344\",\"email\":\"rohan.desh@example.com\",\"skills\":[\"React\",\"Redux\",\"Node\"],\"experience\":3,\"currentCompany\":\"Cognizant\",\"salary\":900000,\"noticePeriod\":30,\"resumeHash\":\"hash-rohan.desh@example.com-+919900223344\",\"linkedInUri\":\"https://linkedin.com/in/rohandeshmukh\",\"pan\":\"ABCDE9876F\",\"aadhaar\":\"987654321234\",\"remarks\":\"First submission\",\"recruiterId\":\"LOJ-PART-2026-0001\",\"recruiterName\":\"Rahul Kumar\",\"recruiterType\":\"Freelancer\",\"status\":\"Submitted\",\"logs\":[{\"from\":\"\",\"to\":\"Submitted\",\"timestamp\":\"2026-07-15T08:26:39.326Z\",\"user\":\"Rahul Kumar\"}],\"createdAt\":\"2026-07-15T08:26:39.331Z\",\"updatedAt\":\"2026-07-15T08:26:39.331Z\"}",
-      "createdAt": "2026-07-15T08:26:39.334Z",
-      "updatedAt": "2026-07-15T08:26:39.334Z"
+      "newValue": "{\"id\":\"cand-1784104954873-933\",\"name\":\"Rohan Deshmukh\",\"mobile\":\"+919900223344\",\"email\":\"rohan.desh@example.com\",\"skills\":[\"React\",\"Redux\",\"Node\"],\"experience\":3,\"currentCompany\":\"Cognizant\",\"salary\":900000,\"noticePeriod\":30,\"resumeHash\":\"hash-rohan.desh@example.com-+919900223344\",\"linkedInUri\":\"https://linkedin.com/in/rohandeshmukh\",\"pan\":\"ABCDE9876F\",\"aadhaar\":\"987654321234\",\"remarks\":\"First submission\",\"recruiterId\":\"LOJ-PART-2026-0001\",\"recruiterName\":\"Rahul Kumar\",\"recruiterType\":\"Freelancer\",\"status\":\"Submitted\",\"logs\":[{\"from\":\"\",\"to\":\"Submitted\",\"timestamp\":\"2026-07-15T08:42:34.870Z\",\"user\":\"Rahul Kumar\"}],\"createdAt\":\"2026-07-15T08:42:34.873Z\",\"updatedAt\":\"2026-07-15T08:42:34.873Z\"}",
+      "createdAt": "2026-07-15T08:42:34.876Z",
+      "updatedAt": "2026-07-15T08:42:34.876Z"
     }
   ]
 }

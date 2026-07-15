@@ -14,6 +14,173 @@ import {
 import { motion, AnimatePresence } from 'framer-motion';
 import Logo from '@/components/Logo';
 
+const DefaultAvatar = ({ name, size = "h-8 w-8" }) => {
+  if (!name) return <div className={`${size} rounded-full bg-gradient-to-tr from-[#0A1F5C] to-[#1E73FF] flex items-center justify-center text-white font-bold text-xs`}>LOJ</div>;
+  const initials = name.split(' ').map(n => n[0]).join('').toUpperCase().substring(0, 2);
+  const gradients = [
+    'from-[#0A1F5C] to-[#1E73FF]',
+    'from-indigo-500 to-cyan-400',
+    'from-emerald-500 to-teal-400',
+    'from-amber-500 to-orange-400',
+    'from-purple-600 to-pink-500'
+  ];
+  const idx = name.split('').reduce((acc, char) => acc + char.charCodeAt(0), 0);
+  const grad = gradients[idx % gradients.length];
+  return (
+    <div className={`${size} rounded-full bg-gradient-to-tr ${grad} flex items-center justify-center text-white font-extrabold text-[10px] tracking-wider shadow-sm flex-shrink-0`}>
+      {initials}
+    </div>
+  );
+};
+
+const HiringTrendChart = () => {
+  const data = [
+    { label: 'Jan', value: 8 },
+    { label: 'Feb', value: 14 },
+    { label: 'Mar', value: 21 },
+    { label: 'Apr', value: 16 },
+    { label: 'May', value: 29 },
+    { label: 'Jun', value: 34 }
+  ];
+  return (
+    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+      <div className="flex justify-between items-center">
+        <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider">Hiring Velocity (Placements Trend)</span>
+        <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-lg">+18% vs H1</span>
+      </div>
+      <div className="flex items-end gap-2 h-24 pt-4 border-b border-gray-100">
+        {data.map((d, idx) => (
+          <div key={idx} className="flex-1 flex flex-col items-center group relative cursor-pointer">
+            <div className="absolute bottom-full mb-1 bg-[#0A1F5C] text-white text-[9px] font-bold px-1.5 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+              {d.value} Placements
+            </div>
+            <div 
+              className="w-full bg-[#1E73FF] rounded-t-lg group-hover:bg-[#0A1F5C] transition-all duration-300"
+              style={{ height: `${(d.value / 40) * 100}%` }}
+            />
+            <span className="text-[9px] text-gray-400 mt-2 font-bold">{d.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const SourcePieChart = () => {
+  return (
+    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+      <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Ingestion Source Splits</span>
+      <div className="flex items-center gap-4">
+        <div className="relative h-16 w-16 flex-shrink-0 flex items-center justify-center bg-gray-50 rounded-full border border-gray-100">
+          <span className="text-[10px] font-extrabold text-[#0A1F5C]">31 Pl.</span>
+        </div>
+        <div className="space-y-1 text-[10px] font-semibold text-gray-500 flex-1">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#1E73FF]" /> Partners</div>
+            <span className="font-bold text-[#0A1F5C]">60%</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-[#0A1F5C]" /> LinkedIn</div>
+            <span className="font-bold text-[#0A1F5C]">25%</span>
+          </div>
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-1.5"><span className="h-2 w-2 rounded-full bg-amber-500" /> Directs</div>
+            <span className="font-bold text-[#0A1F5C]">15%</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ConversionFunnel = () => {
+  const steps = [
+    { name: 'Sourced', value: 120, pct: '100%', width: 'w-full', color: 'bg-[#1E73FF]/90' },
+    { name: 'Screened', value: 86, pct: '72%', width: 'w-[72%]', color: 'bg-[#1E73FF]/80' },
+    { name: 'Interviewed', value: 45, pct: '38%', width: 'w-[38%]', color: 'bg-[#1E73FF]/70' },
+    { name: 'Offered', value: 14, pct: '12%', width: 'w-[12%]', color: 'bg-amber-500' },
+    { name: 'Joined', value: 11, pct: '9%', width: 'w-[9%]', color: 'bg-emerald-500' }
+  ];
+  return (
+    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+      <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Offer Conversion Funnel</span>
+      <div className="space-y-1.5">
+        {steps.map((s, idx) => (
+          <div key={idx} className="space-y-1">
+            <div className="flex justify-between text-[9px] font-bold text-gray-500">
+              <span>{s.name} ({s.value})</span>
+              <span>{s.pct}</span>
+            </div>
+            <div className="h-4 bg-gray-50 rounded-lg overflow-hidden border border-gray-100">
+              <div className={`h-full ${s.color} ${s.width} transition-all duration-500`} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const PipelineAgingHeatmap = () => {
+  const sectors = ['IT Services', 'Healthcare', 'Insurance', 'Retail/Sales'];
+  const stages = ['Sourced', 'Client Sub', 'Interviews', 'Offer'];
+  const grid = [
+    [1.2, 3.4, 4.5, 2.1],
+    [0.8, 2.1, 3.8, 1.2],
+    [2.3, 4.1, 5.2, 3.0],
+    [1.1, 1.8, 2.5, 1.4]
+  ];
+  return (
+    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+      <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Pipeline Aging Heatmap (days)</span>
+      <div className="grid grid-cols-5 gap-1 text-[8px] font-bold text-gray-400">
+        <span />
+        {stages.map((st, i) => <span key={i} className="text-center" style={{ contentVisibility: 'auto' }}>{st}</span>)}
+        {sectors.map((sec, rowIdx) => (
+          <React.Fragment key={rowIdx}>
+            <span className="truncate text-left">{sec}</span>
+            {grid[rowIdx].map((val, colIdx) => {
+              const bg = val > 4 ? 'bg-[#0A1F5C] text-white' : val > 3 ? 'bg-[#1E73FF] text-white' : val > 2 ? 'bg-[#1E73FF]/50 text-gray-800' : 'bg-[#1E73FF]/20 text-gray-800';
+              return (
+                <div key={colIdx} className={`p-1.5 rounded text-center font-bold ${bg}`} title={`${sec} - ${stages[colIdx]}: ${val} days aging`}>
+                  {val}d
+                </div>
+              );
+            })}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+const RecruiterPerformanceBarChart = () => {
+  const performance = [
+    { name: 'Neha Gupta', value: 85, hires: 9, target: 10 },
+    { name: 'Rohan Joshi', value: 70, hires: 7, target: 10 },
+    { name: 'Snehal Sawant', value: 90, hires: 9, target: 10 },
+    { name: 'Preeti Sen', value: 50, hires: 5, target: 10 }
+  ];
+  return (
+    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-3">
+      <span className="text-[10px] text-gray-400 font-bold uppercase tracking-wider block">Recruiter Target Achievements</span>
+      <div className="space-y-2">
+        {performance.map((p, idx) => (
+          <div key={idx} className="space-y-1 text-[10px]">
+            <div className="flex justify-between font-bold text-gray-500">
+              <span>{p.name}</span>
+              <span>{p.hires}/{p.target} Placements ({p.value}%)</span>
+            </div>
+            <div className="h-2 bg-gray-50 border border-gray-100 rounded-full overflow-hidden">
+              <div className="h-full bg-[#1E73FF] rounded-full" style={{ width: `${p.value}%` }} />
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
 export default function RecruitOpsSaaS() {
   // Authentication & Demo Hydration State
   const [currentUser, setCurrentUser] = useState(null);
@@ -98,6 +265,36 @@ export default function RecruitOpsSaaS() {
     { id: 'alert-2', message: 'Agreement for Acme Software is expiring in 14 days', type: 'info' },
     { id: 'alert-3', message: 'Pending invoice for Global Insurance Corp is 30 days overdue', type: 'danger' }
   ]);
+
+  // Privacy Mode State (Enterprise SaaS Redesign)
+  const [privacyMode, setPrivacyMode] = useState(false);
+
+  // Sync privacy mode with localStorage
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const stored = localStorage.getItem('loj_privacy_mode');
+      if (stored) setPrivacyMode(stored === 'true');
+    }
+  }, []);
+
+  const togglePrivacyMode = () => {
+    const nextVal = !privacyMode;
+    setPrivacyMode(nextVal);
+    localStorage.setItem('loj_privacy_mode', String(nextVal));
+  };
+
+  const renderPrivacyText = (text, type = 'text') => {
+    if (privacyMode) {
+      if (type === 'name') return <span className="filter blur-[5.5px] select-none cursor-help bg-gray-100/40 px-1 py-0.5 rounded text-[10px] font-medium" title="Privacy Mode Enabled: Name Hidden">Jane Doe</span>;
+      if (type === 'email') return <span className="filter blur-[5.5px] select-none cursor-help bg-gray-100/40 px-1 py-0.5 rounded text-[10px] font-medium" title="Privacy Mode Enabled: Email Hidden">hidden@landofjobs.com</span>;
+      if (type === 'mobile') return <span className="filter blur-[5.5px] select-none cursor-help bg-gray-100/40 px-1 py-0.5 rounded text-[10px] font-medium" title="Privacy Mode Enabled: Phone Hidden">+91 99880 XXXXX</span>;
+      if (type === 'financial') return <span className="filter blur-[5.5px] select-none cursor-help bg-gray-100/40 px-1 py-0.5 rounded text-[10px] font-medium" title="Privacy Mode Enabled: Salary/Financial Hidden">₹ XX,XX,XXX</span>;
+      if (type === 'company') return <span className="filter blur-[5.5px] select-none cursor-help bg-gray-100/40 px-1 py-0.5 rounded text-[10px] font-medium" title="Privacy Mode Enabled: Company Name Hidden">Acme Corp</span>;
+      if (type === 'doc') return <span className="filter blur-[5.5px] select-none cursor-help bg-gray-100/40 px-1 py-0.5 rounded text-[10px] font-medium animate-pulse" title="Privacy Mode Enabled: Document ID Hidden">LOJ-ID-XXXX-XXXX</span>;
+      return <span className="filter blur-[5.5px] select-none cursor-help bg-gray-100/40 px-1 py-0.5 rounded text-[10px] font-medium" title="Privacy Mode Enabled: Sensitive Details Masked">Sensitive Data Hidden</span>;
+    }
+    return text;
+  };
 
   // References for keyboard shortcuts
   const commandPaletteRef = useRef(null);
@@ -216,12 +413,24 @@ export default function RecruitOpsSaaS() {
     }
   }, [currentUser]);
 
-  // Listen for Ctrl+K Cmd+K Command Palette triggers
   useEffect(() => {
     const handleKeyDown = (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
         e.preventDefault();
         setShowCommandPalette(prev => !prev);
+      }
+      if (e.key === 'Escape') {
+        setSelectedCandidate(null);
+        setSelectedStaff(null);
+        setSelectedPartner(null);
+        setSelectedClient(null);
+        setSelectedJob(null);
+        setSelectedPayout(null);
+        setShowProvisionModal(false);
+        setShowAddStaffModal(false);
+        setShowAddPartnerModal(false);
+        setShowAddPayoutModal(false);
+        setShowCommandPalette(false);
       }
     };
     window.addEventListener('keydown', handleKeyDown);
@@ -852,6 +1061,20 @@ export default function RecruitOpsSaaS() {
           </div>
 
           <div className="flex items-center gap-4">
+            {/* Privacy Mode Toggle (Enterprise SaaS Overhaul) */}
+            <button 
+              onClick={togglePrivacyMode}
+              className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-[10px] font-bold transition-all ${
+                privacyMode 
+                  ? 'bg-rose-50 border-rose-100 text-rose-600 shadow-xs' 
+                  : 'bg-white border-gray-100 text-gray-400 hover:text-gray-900 hover:border-gray-300'
+              }`}
+              title="Toggle Privacy Data Masking"
+            >
+              <Lock className="h-3.5 w-3.5" />
+              <span>{privacyMode ? 'Privacy: Active' : 'Privacy Mode'}</span>
+            </button>
+
             {/* Cmd+K trigger hints */}
             <button 
               onClick={() => setShowCommandPalette(true)}
@@ -863,9 +1086,9 @@ export default function RecruitOpsSaaS() {
 
             {/* Profile widget */}
             <div className="flex items-center gap-3 pl-4 border-l border-gray-100">
-              <img src={currentUser.photo} className="h-8 w-8 rounded-full border border-gray-100 object-cover" />
+              <DefaultAvatar name={currentUser.name} />
               <div className="hidden md:flex flex-col">
-                <span className="text-xs font-bold text-[#0A1F5C] leading-none">{currentUser.name}</span>
+                <span className="text-xs font-bold text-[#0A1F5C] leading-none">{renderPrivacyText(currentUser.name, 'name')}</span>
                 <span className="text-[9px] text-gray-400 mt-1 uppercase tracking-wider">{currentUser.role}</span>
               </div>
               <button 
@@ -1558,68 +1781,42 @@ export default function RecruitOpsSaaS() {
 
               {/* ==================== SUB-TAB 1: MISSION CONTROL ==================== */}
               {adminSubTab === 'Mission Control' && (
-                <div className="space-y-6">
-                  {/* Executive KPI Grid */}
-                  <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
-                    <span className="text-[10px] font-bold text-gray-400 uppercase tracking-widest block">Executive KPI Command Matrix</span>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-                      {[
-                        { label: 'Today\'s Interviews', value: tasks.filter(t => t.type === 'Arrange Interview' && t.status === 'Pending').length + 2, badge: 'High priority' },
-                        { label: 'Today\'s Joinings', value: candidates.filter(c => c.status === 'Joined').length + 1, badge: '3 Placements' },
-                        { label: 'Open Job Positions', value: jobOrders.reduce((sum, j) => sum + j.totalOpenings, 0), badge: 'Active briefs' },
-                        { label: 'Active Candidates', value: candidates.filter(c => !['Joined', 'Completed', 'Rejected'].includes(c.status)).length, badge: 'In pipeline' },
-                        { label: 'Awaiting Screening', value: candidates.filter(c => ['Submitted', 'Screening Pending'].includes(c.status)).length, badge: 'Needs QC' },
-                        { label: 'Offers Released', value: candidates.filter(c => c.status === 'Offer Released').length, badge: 'Awaiting joins' },
-                        { label: 'Offers Accepted', value: candidates.filter(c => c.status === 'Offer Accepted').length, badge: 'Onboarding' },
-                        { label: 'Pending Docs', value: candidates.filter(c => c.status === 'Documentation').length, badge: 'KYC Vault' },
-                        { label: 'Pending Payments', value: payouts.filter(p => p.status !== 'Paid').length, badge: 'Awaiting UTR' },
-                        { label: 'Pending Replacements', value: replacementCases.length, badge: 'Active cases' },
-                        { label: 'Revenue This Month', value: `₹${(payouts.filter(p => p.status === 'Paid').reduce((sum, p) => sum + p.amount, 0) * 5).toLocaleString('en-IN')}`, badge: '+12% MoM' },
-                        { label: 'Corporate Profit', value: `₹${(payouts.filter(p => p.status === 'Paid').reduce((sum, p) => sum + p.amount, 0) * 3.5).toLocaleString('en-IN')}`, badge: '74% margin' },
-                        { label: 'Active Clients', value: clients.length, badge: 'IT & Non-IT' },
-                        { label: 'Total Recruiters', value: allUsers.filter(u => u.role !== 'Freelancer').length, badge: 'Internal staff' },
-                        { label: 'Total Freelancers', value: allUsers.filter(u => u.role === 'Freelancer').length, badge: 'Sourcing network' },
-                        { label: 'Staff Online', value: '11 Online', badge: 'Active now' },
-                        { label: 'Partners Online', value: '23 Online', badge: 'Sourcing now' },
-                        { label: 'Avg Time to Hire', value: '18 Days', badge: 'Industry: 30' },
-                        { label: 'Avg Submission Ratio', value: '84%', badge: 'High quality' },
-                        { label: 'Interview Success %', value: '62%', badge: 'Linear speed' },
-                        { label: 'Offer Acceptance %', value: '78%', badge: 'Standard' },
-                        { label: 'Candidate Drop %', value: '7.8%', badge: 'Low risk' },
-                        { label: 'Placement Revenue', value: '₹4.8L', badge: 'Est. value' },
-                        { label: 'System Uptime', value: '99.98%', badge: 'Turbopack' }
-                      ].map((kpi, idx) => (
-                        <div key={idx} className="bg-[#F5F7FB] p-3 rounded-2xl border border-gray-50 flex flex-col justify-between">
-                          <span className="text-[9px] text-gray-400 font-bold block uppercase tracking-wider">{kpi.label}</span>
-                          <h4 className="text-lg font-extrabold text-[#0A1F5C] my-1">{kpi.value}</h4>
-                          <span className="text-[8px] font-bold text-[#1E73FF]">{kpi.badge}</span>
-                        </div>
-                      ))}
+                <div className="space-y-8 max-w-[1500px] mx-auto">
+                  
+                  {/* 1. Morning Greeting Section */}
+                  <div className="bg-gradient-to-r from-[#0A1F5C] to-[#1E73FF] p-8 rounded-[28px] text-white shadow-lg relative overflow-hidden group">
+                    <div className="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(255,255,255,0.15),transparent)] pointer-events-none" />
+                    <div className="relative z-10 space-y-2">
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-[#1E73FF] bg-white px-2.5 py-1 rounded-full">RecruitOps Command Center</span>
+                      <h2 className="text-3xl font-extrabold tracking-tight">Good Morning, {currentUser.name ? currentUser.name.split(' ')[0] : 'Naman'} 👋</h2>
+                      <p className="text-sm opacity-90 font-medium max-w-xl">
+                        Here is the active pipeline snapshot for Land Of Jobs. Sourcing partners are currently active, and you have {simulatedAlerts.length} urgent alerts requiring immediate review.
+                      </p>
                     </div>
                   </div>
 
-                  {/* Today's Operations Feed & Alerts Center */}
+                  {/* 2. Today's Focus Grid */}
                   <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    {/* Today's Operations Feed */}
-                    <div className="lg:col-span-2 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                    {/* Operations Focus List */}
+                    <div className="lg:col-span-2 bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
                       <div className="flex justify-between items-center border-b border-gray-50 pb-3">
                         <div>
-                          <h4 className="font-extrabold text-[#0A1F5C] text-sm">Today's Operations Feed</h4>
-                          <p className="text-[10px] text-gray-400">High-priority assignments and interviews scheduled for today</p>
+                          <h4 className="font-extrabold text-[#0A1F5C] text-sm">Today's Focus Queue</h4>
+                          <p className="text-[10px] text-gray-400">Essential tasks and pending operational checks due today</p>
                         </div>
-                        <span className="px-2 py-0.5 bg-[#F5F7FB] text-[10px] font-bold text-[#0A1F5C] rounded-lg">
-                          {tasks.filter(t => t.status === 'Pending').length} Pending
+                        <span className="px-2.5 py-0.5 bg-[#F5F7FB] text-[10px] font-extrabold text-[#0A1F5C] rounded-lg">
+                          {tasks.filter(t => t.status === 'Pending').length} Tasks
                         </span>
                       </div>
                       
-                      <div className="space-y-2 max-h-[350px] overflow-y-auto pr-1">
+                      <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                         {tasks.map((taskItem) => (
-                          <div key={taskItem.id} className="p-3 border border-gray-50 bg-[#F5F7FB]/50 rounded-2xl flex justify-between items-center text-xs group hover:bg-[#F5F7FB] transition-colors">
+                          <div key={taskItem.id} className="p-3 border border-gray-50 bg-[#F5F7FB]/50 rounded-2xl flex justify-between items-center text-xs group hover:bg-[#F5F7FB] transition-all">
                             <div className="flex items-center gap-3">
                               <span className={`h-2 w-2 rounded-full ${taskItem.status === 'Completed' ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse'}`} />
                               <div>
                                 <p className="font-bold text-[#0A1F5C]">{taskItem.title}</p>
-                                <span className="text-[10px] text-gray-400">Candidate: {taskItem.candidateName} • Assigned: {taskItem.assignedTo}</span>
+                                <span className="text-[10px] text-gray-400">Candidate: {renderPrivacyText(taskItem.candidateName, 'name')} • Assigned: {taskItem.assignedTo}</span>
                               </div>
                             </div>
                             <div className="flex items-center gap-2">
@@ -1636,7 +1833,7 @@ export default function RecruitOpsSaaS() {
                                     setTasks(prev => prev.map(t => t.id === taskItem.id ? { ...t, status: 'Completed' } : t));
                                     alert(`Task "${taskItem.title}" marked as Completed.`);
                                   }}
-                                  className="opacity-0 group-hover:opacity-100 px-2 py-1 bg-[#0A1F5C] text-white text-[9px] font-bold rounded-lg transition-all"
+                                  className="opacity-0 group-hover:opacity-100 px-2.5 py-1 bg-[#0A1F5C] text-white text-[9px] font-bold rounded-lg transition-all"
                                 >
                                   Complete
                                 </button>
@@ -1647,21 +1844,21 @@ export default function RecruitOpsSaaS() {
                       </div>
                     </div>
 
-                    {/* Alerts Center */}
-                    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                    {/* Live System Alerts */}
+                    <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
                       <div className="border-b border-gray-50 pb-3">
-                        <h4 className="font-extrabold text-[#0A1F5C] text-sm">Critical Warning Center</h4>
-                        <p className="text-[10px] text-gray-400">Automated system overrides and risk flags</p>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-sm">Urgent Compliance Overrides</h4>
+                        <p className="text-[10px] text-gray-400">Automated candidate stuck or exit alerts</p>
                       </div>
 
-                      <div className="space-y-2">
+                      <div className="space-y-2 max-h-[300px] overflow-y-auto pr-1">
                         {simulatedAlerts.map(alertItem => (
                           <div key={alertItem.id} className="p-3 border border-rose-50 bg-rose-50/10 rounded-2xl text-[10px] space-y-1.5">
                             <div className="flex items-center gap-1.5 text-rose-600 font-bold">
                               <AlertTriangle className="h-3.5 w-3.5" />
                               <span>{alertItem.type === 'danger' ? 'CRITICAL RISK' : 'COMPLIANCE WARNING'}</span>
                             </div>
-                            <p className="text-gray-700 font-semibold leading-relaxed">{alertItem.message}</p>
+                            <p className="text-gray-700 font-semibold leading-relaxed">{renderPrivacyText(alertItem.message, 'company')}</p>
                             <div className="flex gap-2 pt-1">
                               <button 
                                 onClick={() => {
@@ -1671,66 +1868,123 @@ export default function RecruitOpsSaaS() {
                               >
                                 Dismiss
                               </button>
-                              <button 
-                                onClick={() => alert(`Navigating to target module details for action...`)}
-                                className="px-2 py-0.5 bg-[#0A1F5C] text-white font-bold rounded-md"
-                              >
-                                Investigate
-                              </button>
                             </div>
                           </div>
                         ))}
                         {simulatedAlerts.length === 0 && (
-                          <p className="text-xs text-gray-400 text-center py-8">Zero active warnings. Compliance is green!</p>
+                          <p className="text-xs text-gray-400 text-center py-8">Zero active alerts. System is healthy!</p>
                         )}
                       </div>
                     </div>
                   </div>
 
-                  {/* Kanban Pipeline Overview */}
-                  <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                  {/* 3. Live Recruitment Connected Pipeline */}
+                  <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
                     <div>
-                      <h4 className="font-extrabold text-[#0A1F5C] text-sm">Visual Live Recruitment Pipeline</h4>
-                      <p className="text-[10px] text-gray-400">Click columns to filter the active Candidates CRM database</p>
+                      <h4 className="font-extrabold text-[#0A1F5C] text-sm">Interactive Talent Sourcing Connected Pipeline</h4>
+                      <p className="text-[10px] text-gray-400">Click any workflow node to inspect matching candidate records in CRM database</p>
                     </div>
-
-                    <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-11 gap-2">
+                    <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
                       {[
-                        { name: 'Submitted', count: candidates.filter(c => c.status === 'Submitted').length, aging: '0.8d avg', priority: 'bg-emerald-500' },
-                        { name: 'Screening', count: candidates.filter(c => c.status === 'Screening Pending' || c.status === 'Screening Complete').length, aging: '1.4d avg', priority: 'bg-emerald-500' },
-                        { name: 'Resume Improvement', count: candidates.filter(c => c.status === 'Resume Improved').length, aging: '0.4d avg', priority: 'bg-emerald-500' },
-                        { name: 'Client Submission', count: candidates.filter(c => c.status === 'Client Submission Ready' || c.status === 'Sent To Client').length, aging: '3.2d avg', priority: 'bg-amber-500' },
-                        { name: 'Interview L1', count: candidates.filter(c => c.status.includes('L1')).length, aging: '2.1d avg', priority: 'bg-amber-500' },
-                        { name: 'Interview L2', count: candidates.filter(c => c.status.includes('L2')).length, aging: '4.5d avg', priority: 'bg-rose-500 animate-pulse' },
-                        { name: 'HR', count: candidates.filter(c => c.status.includes('HR')).length, aging: '1.2d avg', priority: 'bg-emerald-500' },
-                        { name: 'Offer', count: candidates.filter(c => c.status.includes('Offer')).length, aging: '1.9d avg', priority: 'bg-emerald-500' },
-                        { name: 'Documentation', count: candidates.filter(c => c.status === 'Documentation').length, aging: '2.5d avg', priority: 'bg-amber-500' },
-                        { name: 'Joined', count: candidates.filter(c => c.status === 'Joined').length, aging: '12d avg', priority: 'bg-emerald-500' },
-                        { name: 'Completed', count: candidates.filter(c => c.status === 'Completed').length, aging: 'Done', priority: 'bg-emerald-500' }
-                      ].map((col, idx) => (
-                        <button
-                          key={idx}
-                          onClick={() => {
-                            setActiveTab('Candidates Database');
-                            setCandidateSearch(col.name);
-                          }}
-                          className="p-3 bg-[#F5F7FB] hover:bg-[#1E73FF]/10 rounded-2xl border border-gray-50 flex flex-col text-left group transition-all"
-                        >
-                          <div className="flex items-center gap-1.5">
-                            <span className={`h-1.5 w-1.5 rounded-full ${col.priority}`} />
-                            <span className="text-[8px] font-bold text-gray-400 uppercase truncate block">{col.name}</span>
-                          </div>
-                          <h5 className="text-base font-extrabold text-[#0A1F5C] mt-1.5 group-hover:text-[#1E73FF] transition-colors">{col.count} Candidates</h5>
-                          <span className="text-[8px] text-gray-400 mt-0.5">{col.aging}</span>
-                        </button>
-                      ))}
+                        { name: 'Submitted', count: candidates.filter(c => c.status === 'Submitted').length, days: '0.8d', icon: UploadCloud, color: 'border-blue-500 text-blue-500' },
+                        { name: 'Screening', count: candidates.filter(c => ['Screening Pending', 'Screening Complete'].includes(c.status)).length, days: '1.4d', icon: Search, color: 'border-[#1E73FF] text-[#1E73FF]' },
+                        { name: 'Resume Improved', count: candidates.filter(c => c.status === 'Resume Improved').length, days: '0.4d', icon: FileText, color: 'border-purple-500 text-purple-500' },
+                        { name: 'Client Submissions', count: candidates.filter(c => ['Client Submission Ready', 'Sent To Client'].includes(c.status)).length, days: '3.2d', icon: ExternalLink, color: 'border-indigo-500 text-indigo-500' },
+                        { name: 'Interview L1', count: candidates.filter(c => c.status.includes('L1')).length, days: '2.1d', icon: Calendar, color: 'border-amber-500 text-amber-500' },
+                        { name: 'Interview L2', count: candidates.filter(c => c.status.includes('L2')).length, days: '4.5d', icon: Clock, color: 'border-rose-500 text-rose-500' },
+                        { name: 'HR Rounds', count: candidates.filter(c => c.status.includes('HR')).length, days: '1.2d', icon: Users, color: 'border-emerald-500 text-emerald-500' },
+                        { name: 'Offers Released', count: candidates.filter(c => c.status.includes('Offer')).length, days: '1.9d', icon: Award, color: 'border-teal-500 text-teal-600' },
+                        { name: 'Documentation', count: candidates.filter(c => c.status === 'Documentation').length, days: '2.5d', icon: Shield, color: 'border-indigo-600 text-indigo-600' },
+                        { name: 'Joined Today', count: candidates.filter(c => c.status === 'Joined').length, days: '12d', icon: CheckCircle2, color: 'border-emerald-600 text-emerald-600' }
+                      ].map((stage, idx, arr) => {
+                        const Icon = stage.icon;
+                        return (
+                          <React.Fragment key={idx}>
+                            <button
+                              onClick={() => {
+                                setActiveTab('Candidates Database');
+                                setCandidateSearch(stage.name);
+                              }}
+                              className={`flex-1 min-w-[125px] p-3 bg-[#F5F7FB]/50 hover:bg-[#1E73FF]/5 border-l-4 ${stage.color} rounded-r-2xl text-left transition-all group`}
+                            >
+                              <div className="flex justify-between items-center">
+                                <Icon className="h-4 w-4 opacity-75 group-hover:scale-110 transition-transform" />
+                                <span className="text-[8px] font-bold text-gray-400 uppercase">{stage.days}</span>
+                              </div>
+                              <h6 className="text-[9px] font-bold text-gray-500 mt-2 truncate">{stage.name}</h6>
+                              <p className="text-xs font-extrabold text-[#0A1F5C] mt-0.5">{stage.count} Candidates</p>
+                            </button>
+                            {idx < arr.length - 1 && (
+                              <ChevronRight className="h-4 w-4 text-gray-300 flex-shrink-0" />
+                            )}
+                          </React.Fragment>
+                        );
+                      })}
                     </div>
                   </div>
 
-                  {/* Leaderboards Split */}
+                  {/* 4. Recruitment Analytics Section */}
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <HiringTrendChart />
+                    <SourcePieChart />
+                    <ConversionFunnel />
+                    <PipelineAgingHeatmap />
+                    <RecruiterPerformanceBarChart />
+                    
+                    {/* Modern Action Tiles Quick Actions Grid */}
+                    <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-sm">Quick Action Panel</h4>
+                        <p className="text-[10px] text-gray-400">Launch workflows or provision entities instantly</p>
+                      </div>
+
+                      <div className="grid grid-cols-2 gap-2 text-left">
+                        {[
+                          { label: 'Add Client', icon: Building2, onClick: () => setShowAddClient(true) },
+                          { label: 'Create Job', icon: Briefcase, onClick: () => setShowAddJob(true) },
+                          { label: 'Add Recruiter', icon: UserPlus, onClick: () => setShowAddStaffModal(true) },
+                          { label: 'Add Partner', icon: Users, onClick: () => setShowAddPartnerModal(true) },
+                          { label: 'Schedule', icon: Calendar, onClick: () => {
+                            setActiveTab('Candidates Database');
+                            alert('Select a candidate in Candidates CRM to schedule an interview.');
+                          }},
+                          { label: 'Add Task', icon: CheckSquare, onClick: () => {
+                            const newTaskId = `LOJ-TSK-2026-${Math.floor(Math.random()*1000)}`;
+                            const newTask = {
+                              id: newTaskId,
+                              title: 'Verify pending NDA documentation signoffs',
+                              candidateId: 'LOJ-CAND-2026-89410',
+                              candidateName: 'Amit Verma',
+                              type: 'Verification check',
+                              assignedTo: currentUser.name,
+                              status: 'Pending',
+                              dueDate: new Date().toISOString(),
+                              createdAt: new Date().toISOString()
+                            };
+                            setTasks(prev => [newTask, ...prev]);
+                            alert(`Task "${newTask.title}" generated and assigned.`);
+                          }}
+                        ].map((act, i) => {
+                          const ActIcon = act.icon;
+                          return (
+                            <button
+                              key={i}
+                              onClick={act.onClick}
+                              className="p-3 border border-gray-50 hover:border-[#1E73FF] hover:bg-[#F5F7FB] rounded-2xl flex flex-col text-left transition-all group"
+                            >
+                              <ActIcon className="h-4 w-4 text-[#1E73FF] group-hover:scale-110 transition-transform" />
+                              <span className="text-[10px] font-bold text-gray-700 mt-2">{act.label}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 5. Leaderboard Performance Splits */}
                   <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                     {/* Recruiters Leaderboard */}
-                    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                    <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
                       <div>
                         <h4 className="font-extrabold text-[#0A1F5C] text-sm">Internal Recruiters Leaderboard</h4>
                         <p className="text-[10px] text-gray-400">Monthly targets achievements and active pipeline metrics</p>
@@ -1738,10 +1992,10 @@ export default function RecruitOpsSaaS() {
 
                       <div className="space-y-3">
                         {allUsers.filter(u => u.role.includes('Recruiter')).slice(0, 4).map((rec, idx) => (
-                          <div key={rec.id} className="flex items-center justify-between p-3 border border-gray-50 rounded-2xl bg-[#F5F7FB]/30">
+                          <div key={rec.id} className="flex items-center justify-between p-3 border border-gray-50 rounded-2xl bg-[#F5F7FB]/30 hover:bg-[#F5F7FB]/50 transition-colors">
                             <div className="flex items-center gap-3">
-                              <span className="text-xs font-bold text-[#0A1F5C] w-4">#{idx+1}</span>
-                              <img src={rec.photo} className="h-8 w-8 rounded-full border border-gray-100 object-cover" />
+                              <span className="text-xs font-extrabold text-[#0A1F5C] w-4">#{idx+1}</span>
+                              <DefaultAvatar name={rec.name} />
                               <div>
                                 <h6 className="text-xs font-bold text-gray-800">{rec.name}</h6>
                                 <p className="text-[9px] text-gray-400">Placements: {rec.metrics?.placements || 0} • Calls: {rec.metrics?.callsMade || 0}</p>
@@ -1749,7 +2003,7 @@ export default function RecruitOpsSaaS() {
                             </div>
                             
                             <div className="text-right space-y-1">
-                              <span className="text-[10px] font-bold text-[#0A1F5C]">₹{((rec.metrics?.placements || 0) * 15000).toLocaleString('en-IN')} Generated</span>
+                              <span className="text-[10px] font-extrabold text-[#0A1F5C]">Placements Target</span>
                               <div className="w-24 bg-gray-100 h-1.5 rounded-full overflow-hidden">
                                 <div 
                                   className="bg-[#1E73FF] h-full" 
@@ -1763,7 +2017,7 @@ export default function RecruitOpsSaaS() {
                     </div>
 
                     {/* Sourcing Partners Leaderboard */}
-                    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                    <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
                       <div>
                         <h4 className="font-extrabold text-[#0A1F5C] text-sm">Sourcing Partners Leaderboard</h4>
                         <p className="text-[10px] text-gray-400">Gamified ranking tiers and referral earnings</p>
@@ -1771,10 +2025,10 @@ export default function RecruitOpsSaaS() {
 
                       <div className="space-y-3">
                         {allUsers.filter(u => u.role === 'Freelancer').slice(0, 4).map((partner, idx) => (
-                          <div key={partner.id} className="flex items-center justify-between p-3 border border-gray-50 rounded-2xl bg-[#F5F7FB]/30">
+                          <div key={partner.id} className="flex items-center justify-between p-3 border border-gray-50 rounded-2xl bg-[#F5F7FB]/30 hover:bg-[#F5F7FB]/50 transition-colors">
                             <div className="flex items-center gap-3">
-                              <span className="text-xs font-bold text-[#0A1F5C] w-4">#{idx+1}</span>
-                              <img src={partner.photo} className="h-8 w-8 rounded-full border border-gray-100 object-cover" />
+                              <span className="text-xs font-extrabold text-[#0A1F5C] w-4">#{idx+1}</span>
+                              <DefaultAvatar name={partner.name} />
                               <div>
                                 <h6 className="text-xs font-bold text-gray-800">{partner.name}</h6>
                                 <span className="px-1.5 py-0.5 bg-[#1E73FF]/10 text-[#1E73FF] text-[8px] font-bold rounded-lg block w-max mt-0.5">
@@ -1784,7 +2038,7 @@ export default function RecruitOpsSaaS() {
                             </div>
                             
                             <div className="text-right">
-                              <p className="text-xs font-bold text-emerald-600">₹{(partner.metrics?.lifetimeEarnings || 0).toLocaleString('en-IN')}</p>
+                              <p className="text-xs font-bold text-emerald-600">{partner.gamification?.points} Points</p>
                               <span className="text-[8px] font-bold text-gray-400 block">{partner.metrics?.submissionsMade || 0} Submissions</span>
                             </div>
                           </div>
@@ -1793,11 +2047,11 @@ export default function RecruitOpsSaaS() {
                     </div>
                   </div>
 
-                  {/* Client Overview CRM Table */}
-                  <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                  {/* 6. Client Overview CRM Table */}
+                  <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
                     <div>
                       <h4 className="font-extrabold text-[#0A1F5C] text-sm">Client Account overview CRM</h4>
-                      <p className="text-[10px] text-gray-400">Monthly invoice balances, placement credits, and action links</p>
+                      <p className="text-[10px] text-gray-400">Review open jobs briefs and replacement policies</p>
                     </div>
 
                     <div className="overflow-x-auto">
@@ -1805,17 +2059,16 @@ export default function RecruitOpsSaaS() {
                         <thead className="bg-[#F5F7FB] text-[9px] text-[#0A1F5C] uppercase tracking-wider border-b border-gray-100">
                           <tr>
                             <th className="px-4 py-3">Company</th>
+                            <th className="px-4 py-3">HR Liaison</th>
                             <th className="px-4 py-3">Openings</th>
-                            <th className="px-4 py-3">Pending Invoice</th>
                             <th className="px-4 py-3">Replacement policy</th>
-                            <th className="px-4 py-3">Credit Limit</th>
-                            <th className="px-4 py-3">Outstanding Amount</th>
+                            <th className="px-4 py-3">Contact Email</th>
                             <th className="px-4 py-3">Agreement Status</th>
                           </tr>
                         </thead>
                         <tbody>
                           {clients.map(clientItem => (
-                            <tr key={clientItem.id} className="border-b border-gray-50 hover:bg-gray-50/50">
+                            <tr key={clientItem.id} className="border-b border-gray-50 hover:bg-gray-50/50 transition-colors">
                               <td className="px-4 py-3 whitespace-nowrap">
                                 <button 
                                   onClick={() => {
@@ -1824,15 +2077,14 @@ export default function RecruitOpsSaaS() {
                                   }}
                                   className="font-bold text-[#0A1F5C] hover:text-[#1E73FF] text-left block"
                                 >
-                                  {clientItem.name}
+                                  {renderPrivacyText(clientItem.name, 'company')}
                                 </button>
                                 <span className="text-[9px] text-gray-400 block">{clientItem.id}</span>
                               </td>
-                              <td className="px-4 py-3 font-semibold text-gray-700">{clientItem.openingsCount} Jobs</td>
-                              <td className="px-4 py-3 font-bold text-[#0A1F5C]">₹{clientItem.invoiceBalance.toLocaleString('en-IN')}</td>
+                              <td className="px-4 py-3 font-semibold text-gray-700">{renderPrivacyText(clientItem.contactPerson, 'name')}</td>
+                              <td className="px-4 py-3 font-semibold text-gray-700">{clientItem.openingsCount} Active Jobs</td>
                               <td className="px-4 py-3 font-semibold text-gray-600">90 Days (Standard)</td>
-                              <td className="px-4 py-3 text-gray-500">₹5,00,000</td>
-                              <td className="px-4 py-3 font-bold text-[#1E73FF]">₹{clientItem.invoiceBalance.toLocaleString('en-IN')}</td>
+                              <td className="px-4 py-3 text-gray-500 font-mono">{renderPrivacyText(clientItem.email, 'email')}</td>
                               <td className="px-4 py-3">
                                 <span className="px-2 py-0.5 bg-emerald-50 text-emerald-600 font-bold rounded-lg text-[9px]">
                                   Active
@@ -1845,59 +2097,28 @@ export default function RecruitOpsSaaS() {
                     </div>
                   </div>
 
-                  {/* Financial Snapshot & Live Activity Logs */}
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-                    {/* Financial Snapshot */}
-                    <div className="bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
-                      <div className="border-b border-gray-50 pb-3">
-                        <h4 className="font-extrabold text-[#0A1F5C] text-sm">Financial Snapshot & Tax Splits</h4>
-                        <p className="text-[10px] text-gray-400">Total GST collections and withholding tax allocations</p>
-                      </div>
-
-                      <div className="space-y-3">
-                        {[
-                          { label: 'Today\'s Revenue', value: '₹35,000', change: '+8% vs yesterday', color: 'text-[#0A1F5C]' },
-                          { label: 'Monthly Revenue Accrued', value: '₹3,85,000', change: 'On track for Q3 targets', color: 'text-[#0A1F5C]' },
-                          { label: 'Pending Recruiter Wages', value: '₹42,000', change: '4 payouts to release', color: 'text-amber-500' },
-                          { label: 'Pending Freelancer Commissions', value: '₹31,500', change: '5 payouts to release', color: 'text-amber-500' },
-                          { label: 'GST Collected (18% rules)', value: '₹54,200', change: 'Auto tax splits', color: 'text-gray-700' },
-                          { label: 'TDS Withholding (10% rules)', value: '₹18,500', change: 'Awaiting forms', color: 'text-gray-700' }
-                        ].map((fin, idx) => (
-                          <div key={idx} className="flex justify-between items-center p-2.5 border border-gray-50 bg-[#F5F7FB]/50 rounded-xl">
-                            <div>
-                              <span className="text-[9px] font-bold text-gray-400 uppercase tracking-wider">{fin.label}</span>
-                              <p className="text-[10px] text-gray-400">{fin.change}</p>
-                            </div>
-                            <span className={`text-xs font-extrabold ${fin.color}`}>{fin.value}</span>
-                          </div>
-                        ))}
+                  {/* 7. Recent Activity Logs */}
+                  <div className="bg-white p-6 rounded-3xl border border-gray-100 shadow-sm space-y-4">
+                    <div className="border-b border-gray-50 pb-3 flex justify-between items-center">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-sm">Live System Audit Feed</h4>
+                        <p className="text-[10px] text-gray-400">Chronological history of operations and updates</p>
                       </div>
                     </div>
 
-                    {/* Live Activity Feed */}
-                    <div className="lg:col-span-2 bg-white p-5 rounded-3xl border border-gray-100 shadow-sm space-y-4">
-                      <div className="border-b border-gray-50 pb-3 flex justify-between items-center">
-                        <div>
-                          <h4 className="font-extrabold text-[#0A1F5C] text-sm">Live System Audit Feed</h4>
-                          <p className="text-[10px] text-gray-400">Chronological history of operations and updates</p>
-                        </div>
-                        <RefreshCw className="h-4 w-4 text-gray-400 cursor-pointer animate-spin" onClick={fetchSystemData} />
-                      </div>
-
-                      <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
-                        {auditLogs.map((log) => (
-                          <div key={log.id} className="p-3 border border-gray-50 rounded-2xl flex justify-between items-start text-[10px]">
-                            <div className="space-y-1">
-                              <span className="px-1.5 py-0.5 bg-gray-100 text-gray-600 font-bold rounded-md uppercase text-[8px]">
-                                {log.action}
-                              </span>
-                              <p className="font-bold text-gray-800">{log.details}</p>
-                              <p className="text-gray-400">Triggered by: {log.userName} ({log.userRole}) • {log.ip}</p>
-                            </div>
-                            <span className="text-gray-400 whitespace-nowrap">{new Date(log.timestamp).toLocaleTimeString()}</span>
+                    <div className="space-y-3 max-h-[300px] overflow-y-auto pr-1">
+                      {auditLogs.map((log) => (
+                        <div key={log.id} className="p-3 border border-gray-50 rounded-2xl flex justify-between items-start text-[10px]">
+                          <div className="space-y-1">
+                            <span className="px-1.5 py-0.5 bg-gray-100 text-gray-600 font-bold rounded-md uppercase text-[8px]">
+                              {log.action}
+                            </span>
+                            <p className="font-bold text-gray-800">{renderPrivacyText(log.details, 'company')}</p>
+                            <p className="text-gray-400">Triggered by: {renderPrivacyText(log.userName, 'name')} ({log.userRole}) • {log.ip}</p>
                           </div>
-                        ))}
-                      </div>
+                          <span className="text-gray-400 whitespace-nowrap">{new Date(log.timestamp).toLocaleTimeString()}</span>
+                        </div>
+                      ))}
                     </div>
                   </div>
                 </div>
@@ -2578,11 +2799,247 @@ export default function RecruitOpsSaaS() {
                 </div>
               )}
 
-              {/* Drawer: Job details & Visibility */}
+              {/* Modal: Staff Editing (Enterprise SaaS Redesign) */}
+              {selectedStaff && (
+                <div 
+                  onClick={(e) => { if (e.target === e.currentTarget) setSelectedStaff(null); }}
+                  className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+                >
+                  <div className="bg-white w-full max-w-xl rounded-[24px] shadow-2xl overflow-hidden border border-gray-100 flex flex-col max-h-[85vh] animate-in fade-in-50 zoom-in-95 duration-200">
+                    <div className="p-6 border-b border-gray-100 sticky top-0 bg-white z-10 flex justify-between items-center">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-base">Edit Staff Member profile</h4>
+                        <span className="text-[10px] text-gray-400 font-mono">{selectedStaff.id}</span>
+                      </div>
+                      <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedStaff(null)}>×</button>
+                    </div>
+
+                    <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Employee Name</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedStaff.name} onChange={e => selectedStaff.name = e.target.value} />
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Role preset</label>
+                        <select className="w-full p-2.5 border rounded-xl" defaultValue={selectedStaff.role} onChange={e => selectedStaff.role = e.target.value}>
+                          <option value="Super Admin">Super Admin</option>
+                          <option value="Admin">Admin</option>
+                          <option value="Team Leader">Team Leader</option>
+                          <option value="Recruiter (Internal Staff)">Recruiter (Internal Staff)</option>
+                          <option value="HR Executive">HR Executive</option>
+                          <option value="Finance">Finance</option>
+                        </select>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Department</label>
+                          <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedStaff.department} onChange={e => selectedStaff.department = e.target.value} />
+                        </div>
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Targets (Placements)</label>
+                          <input type="number" className="w-full p-2.5 border rounded-xl" defaultValue={selectedStaff.targets?.hires || 10} />
+                        </div>
+                      </div>
+
+                      {/* Mock Document Vault list */}
+                      <div className="border border-gray-100 p-3 bg-gray-50 rounded-2xl space-y-2">
+                        <span className="text-[9px] font-bold text-gray-400 block uppercase tracking-wider">Employee Document Vault</span>
+                        <div className="space-y-1 text-[10px] text-gray-600">
+                          <p className="flex justify-between py-1 border-b border-gray-100">
+                            <span>📄 PAN Card.pdf</span>
+                            <span className="text-[#1E73FF] font-bold cursor-pointer hover:underline">View File</span>
+                          </p>
+                          <p className="flex justify-between py-1 border-b border-gray-100">
+                            <span>📄 Aadhaar Card.pdf</span>
+                            <span className="text-[#1E73FF] font-bold cursor-pointer hover:underline">View File</span>
+                          </p>
+                          <p className="flex justify-between py-1 border-b border-gray-100">
+                            <span>📄 Signed Offer Letter.pdf</span>
+                            <span className="text-gray-400 font-bold">Not Uploaded</span>
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-gray-50 border-t border-gray-100 sticky bottom-0 z-10 flex justify-end gap-2">
+                      <button className="px-4 py-2 border bg-white rounded-xl font-bold" onClick={() => setSelectedStaff(null)}>Cancel</button>
+                      <button 
+                        className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                        onClick={() => {
+                          handleSaveStaff(selectedStaff.id, selectedStaff);
+                          setSelectedStaff(null);
+                        }}
+                      >
+                        Save Changes
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal: Sourcing Partner CRM (Enterprise SaaS Redesign) */}
+              {selectedPartner && (
+                <div 
+                  onClick={(e) => { if (e.target === e.currentTarget) setSelectedPartner(null); }}
+                  className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+                >
+                  <div className="bg-white w-full max-w-xl rounded-[24px] shadow-2xl overflow-hidden border border-gray-100 flex flex-col max-h-[85vh] animate-in fade-in-50 zoom-in-95 duration-200">
+                    <div className="p-6 border-b border-gray-100 sticky top-0 bg-white z-10 flex justify-between items-center">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-base">Edit Partner Profile (CRM)</h4>
+                        <span className="text-[10px] text-gray-400 font-mono">{selectedPartner.id}</span>
+                      </div>
+                      <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedPartner(null)}>×</button>
+                    </div>
+
+                    <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Partner Name</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.name} onChange={e => selectedPartner.name = e.target.value} />
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">DOB</label>
+                          <input type="date" className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.profileVault?.dob || '1990-05-15'} />
+                        </div>
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Gender</label>
+                          <select className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.profileVault?.gender || 'Male'}>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                          </select>
+                        </div>
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">UPI ID (Payout details)</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.bankDetails?.upiId} />
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Commission Preset Rules</label>
+                        <select className="w-full p-2.5 border rounded-xl" defaultValue={selectedPartner.bankDetails?.tdsConfig}>
+                          <option value="10% Individual Sourcing">10% Individual Sourcing</option>
+                          <option value="2% GST Registered Sourcing">2% GST Registered Sourcing</option>
+                          <option value="Fixed Referral Partner">Fixed Referral Partner</option>
+                        </select>
+                      </div>
+
+                      <div className="border border-gray-100 p-4 bg-gray-50 rounded-2xl space-y-2">
+                        <span className="text-[9px] font-bold text-gray-400 block uppercase tracking-wider">KYC Documentations Approvals</span>
+                        <div className="space-y-2 text-[10px] text-gray-700">
+                          <div className="flex justify-between items-center">
+                            <span>Aadhaar: {renderPrivacyText(selectedPartner.verificationVault?.aadhaar, 'doc')}</span>
+                            <span className="text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-lg">Verified</span>
+                          </div>
+                          <div className="flex justify-between items-center">
+                            <span>PAN card: {renderPrivacyText(selectedPartner.verificationVault?.pan, 'doc')}</span>
+                            <span className="text-emerald-600 font-bold bg-emerald-50 px-2 py-0.5 rounded-lg">Verified</span>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-gray-50 border-t border-gray-100 sticky bottom-0 z-10 flex justify-end gap-2">
+                      <button className="px-4 py-2 border bg-white rounded-xl font-bold" onClick={() => setSelectedPartner(null)}>Cancel</button>
+                      <button 
+                        className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                        onClick={() => {
+                          handleSavePartner(selectedPartner.id, selectedPartner);
+                          setSelectedPartner(null);
+                        }}
+                      >
+                        Save Profile
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal: Client CRM & Replacement Policies (Enterprise SaaS Redesign) */}
+              {selectedClient && (
+                <div 
+                  onClick={(e) => { if (e.target === e.currentTarget) setSelectedClient(null); }}
+                  className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+                >
+                  <div className="bg-white w-full max-w-xl rounded-[24px] shadow-2xl overflow-hidden border border-gray-100 flex flex-col max-h-[85vh] animate-in fade-in-50 zoom-in-95 duration-200">
+                    <div className="p-6 border-b border-gray-100 sticky top-0 bg-white z-10 flex justify-between items-center">
+                      <div>
+                        <h4 className="font-extrabold text-[#0A1F5C] text-base">Client CRM & Replacement Policy</h4>
+                        <span className="text-[10px] text-gray-400 font-mono">{selectedClient.id}</span>
+                      </div>
+                      <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedClient(null)}>×</button>
+                    </div>
+
+                    <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Company Name</label>
+                        <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedClient.name} onChange={e => selectedClient.name = e.target.value} />
+                      </div>
+                      <div>
+                        <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Replacement Policy Presets</label>
+                        <select className="w-full p-2.5 border rounded-xl" defaultValue="90 Days">
+                          <option value="90 Days">90 Days Placement protection</option>
+                          <option value="60 Days">60 Days Placement protection</option>
+                          <option value="30 Days">30 Days Placement protection</option>
+                          <option value="No Replacement">No Replacement Case</option>
+                        </select>
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Credit Limit</label>
+                          <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue="₹5,00,000" />
+                        </div>
+                        <div>
+                          <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Outstanding balance</label>
+                          <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={`₹${selectedClient.invoiceBalance}`} />
+                        </div>
+                      </div>
+
+                      <div className="border border-gray-100 p-4 bg-gray-50 rounded-2xl space-y-3">
+                        <span className="text-[9px] font-bold text-gray-400 block uppercase tracking-wider">Replacement Policy Rules Configuration</span>
+                        <div className="space-y-2">
+                          <div className="flex justify-between items-center text-[10px]">
+                            <span>Refund Rate (%):</span>
+                            <input type="number" className="w-16 p-1 border rounded bg-white" defaultValue={100} />
+                          </div>
+                          <div className="flex justify-between items-center text-[10px]">
+                            <span>Free replacement Allowed:</span>
+                            <input type="number" className="w-16 p-1 border rounded bg-white" defaultValue={1} />
+                          </div>
+                          <div className="flex justify-between items-center text-[10px]">
+                            <span>Resignation rule exception:</span>
+                            <select className="p-1 border rounded bg-white text-[9px]">
+                              <option value="Voluntary Exit">Voluntary Exit Only</option>
+                              <option value="Any Exit">Any exit case</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div className="p-4 bg-gray-50 border-t border-gray-100 sticky bottom-0 z-10 flex justify-end gap-2">
+                      <button className="px-4 py-2 border bg-white rounded-xl font-bold" onClick={() => setSelectedClient(null)}>Cancel</button>
+                      <button 
+                        className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                        onClick={() => {
+                          handleSaveClient(selectedClient.id, selectedClient);
+                          setSelectedClient(null);
+                        }}
+                      >
+                        Save Policy
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Modal: Job details & Visibility (Enterprise SaaS Redesign) */}
               {selectedJob && (
-                <div className="fixed inset-0 z-50 bg-[#0A1F5C]/40 backdrop-blur-sm flex justify-end">
-                  <div className="w-full max-w-md bg-white h-full p-6 shadow-2xl overflow-y-auto space-y-6">
-                    <div className="flex justify-between items-center border-b border-gray-50 pb-3">
+                <div 
+                  onClick={(e) => { if (e.target === e.currentTarget) setSelectedJob(null); }}
+                  className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+                >
+                  <div className="bg-white w-full max-w-xl rounded-[24px] shadow-2xl overflow-hidden border border-gray-100 flex flex-col max-h-[85vh] animate-in fade-in-50 zoom-in-95 duration-200">
+                    <div className="p-6 border-b border-gray-100 sticky top-0 bg-white z-10 flex justify-between items-center">
                       <div>
                         <h4 className="font-extrabold text-[#0A1F5C] text-base">Job Settings & Visibility distribution</h4>
                         <span className="text-[10px] text-gray-400 font-mono">{selectedJob.id}</span>
@@ -2590,7 +3047,7 @@ export default function RecruitOpsSaaS() {
                       <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedJob(null)}>×</button>
                     </div>
 
-                    <div className="space-y-4 text-xs">
+                    <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
                       <div>
                         <label className="block text-gray-400 font-bold mb-1 uppercase text-[8px]">Job Position Title</label>
                         <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedJob.position} onChange={e => selectedJob.position = e.target.value} />
@@ -2600,10 +3057,8 @@ export default function RecruitOpsSaaS() {
                         <input type="text" className="w-full p-2.5 border rounded-xl" defaultValue={selectedJob.clientName} readOnly />
                       </div>
 
-                      {/* Smart Job visibility filters */}
                       <div className="border border-gray-100 p-4 bg-gray-50 rounded-2xl space-y-3">
                         <span className="text-[9px] font-bold text-gray-400 block uppercase tracking-wider">Smart Job distribution rules</span>
-                        
                         <div className="space-y-2 text-[10px] text-gray-700">
                           <div>
                             <span className="block text-gray-400 font-bold mb-1">Visibility Limit preset:</span>
@@ -2624,29 +3079,32 @@ export default function RecruitOpsSaaS() {
                           </div>
                         </div>
                       </div>
+                    </div>
 
-                      <div className="flex justify-end gap-2 pt-4">
-                        <button className="px-4 py-2 border rounded-xl font-bold" onClick={() => setSelectedJob(null)}>Cancel</button>
-                        <button 
-                          className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
-                          onClick={() => {
-                            handleSaveJob(selectedJob.id, selectedJob);
-                            setSelectedJob(null);
-                          }}
-                        >
-                          Save visibility
-                        </button>
-                      </div>
+                    <div className="p-4 bg-gray-50 border-t border-gray-100 sticky bottom-0 z-10 flex justify-end gap-2">
+                      <button className="px-4 py-2 border bg-white rounded-xl font-bold" onClick={() => setSelectedJob(null)}>Cancel</button>
+                      <button 
+                        className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                        onClick={() => {
+                          handleSaveJob(selectedJob.id, selectedJob);
+                          setSelectedJob(null);
+                        }}
+                      >
+                        Save visibility
+                      </button>
                     </div>
                   </div>
                 </div>
               )}
 
-              {/* Drawer: Manage Payout Commission UTR */}
+              {/* Modal: Manage Payout Commission UTR (Enterprise SaaS Redesign) */}
               {selectedPayout && (
-                <div className="fixed inset-0 z-50 bg-[#0A1F5C]/40 backdrop-blur-sm flex justify-end">
-                  <div className="w-full max-w-md bg-white h-full p-6 shadow-2xl overflow-y-auto space-y-6">
-                    <div className="flex justify-between items-center border-b border-gray-50 pb-3">
+                <div 
+                  onClick={(e) => { if (e.target === e.currentTarget) setSelectedPayout(null); }}
+                  className="fixed inset-0 z-50 bg-black/40 backdrop-blur-md flex items-center justify-center p-4 animate-in fade-in duration-200"
+                >
+                  <div className="bg-white w-full max-w-xl rounded-[24px] shadow-2xl overflow-hidden border border-gray-100 flex flex-col max-h-[85vh] animate-in fade-in-50 zoom-in-95 duration-200">
+                    <div className="p-6 border-b border-gray-100 sticky top-0 bg-white z-10 flex justify-between items-center">
                       <div>
                         <h4 className="font-extrabold text-[#0A1F5C] text-base">Release Payout & UTR tracking</h4>
                         <span className="text-[10px] text-gray-400 font-mono">{selectedPayout.id}</span>
@@ -2654,7 +3112,7 @@ export default function RecruitOpsSaaS() {
                       <button className="text-gray-400 hover:text-gray-800 text-lg font-bold" onClick={() => setSelectedPayout(null)}>×</button>
                     </div>
 
-                    <div className="space-y-4 text-xs">
+                    <div className="p-6 overflow-y-auto space-y-4 text-xs flex-1">
                       <div className="grid grid-cols-2 gap-3 bg-gray-50 p-3 rounded-2xl">
                         <div>
                           <span className="text-[8px] font-bold text-gray-400 block uppercase">Base Amount</span>
@@ -2683,19 +3141,19 @@ export default function RecruitOpsSaaS() {
                           <option value="Rejected">Rejected</option>
                         </select>
                       </div>
+                    </div>
 
-                      <div className="flex justify-end gap-2 pt-4">
-                        <button className="px-4 py-2 border rounded-xl font-bold" onClick={() => setSelectedPayout(null)}>Cancel</button>
-                        <button 
-                          className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
-                          onClick={() => {
-                            handleSavePayout(selectedPayout.id, selectedPayout);
-                            setSelectedPayout(null);
-                          }}
-                        >
-                          Save Payout
-                        </button>
-                      </div>
+                    <div className="p-4 bg-gray-50 border-t border-gray-100 sticky bottom-0 z-10 flex justify-end gap-2">
+                      <button className="px-4 py-2 border bg-white rounded-xl font-bold" onClick={() => setSelectedPayout(null)}>Cancel</button>
+                      <button 
+                        className="px-4 py-2 bg-[#0A1F5C] hover:bg-[#1E73FF] text-white font-bold rounded-xl"
+                        onClick={() => {
+                          handleSavePayout(selectedPayout.id, selectedPayout);
+                          setSelectedPayout(null);
+                        }}
+                      >
+                        Save Payout
+                      </button>
                     </div>
                   </div>
                 </div>
